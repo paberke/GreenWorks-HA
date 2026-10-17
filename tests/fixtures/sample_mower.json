@@ -1,0 +1,812 @@
+{
+ "_comment": "Komplett erfundene Beispieldaten, erzeugt von make_sample_mower.py",
+ "properties": {
+  "is_frost_sensor_on": true,
+  "is_rain_sensor_on": true,
+  "device_blade_usage_time": "{\"BladeUsageTime\":[360000,720000,900000,720000,540000]}",
+  "device_type_no": "{\"SubDeviceNo\":1,\"DeviceGroupNo\":10,\"VariantNo\":2}",
+  "device_model_name": "Optimow 10"
+ },
+ "datapoints": {
+  "last_update": "2021-06-02T17:20:00.000Z",
+  "online": true,
+  "2": true,
+  "132": 0,
+  "8": {
+   "request": {
+    "request_time": "2021-06-01T19:40:00.000Z",
+    "request_payload": "0c0002d204"
+   },
+   "response": {
+    "security_level": 0,
+    "response_time": "2021-06-01T19:41:00.000Z",
+    "response_payload": "0d0003000000"
+   }
+  },
+  "25": {
+   "request": {
+    "request_time": "2021-03-30T20:00:00.000Z",
+    "request_payload": "440000"
+   },
+   "response": {
+    "device_group_no": 100,
+    "sub_device_no": 2,
+    "variant_no": 1,
+    "major_part_of_sw_version": 3,
+    "minor_part_of_sw_version": 20,
+    "build_no": 1577836800,
+    "response_time": "2021-03-30T20:01:00.000Z",
+    "response_payload": "45000b006400000201031400e10b"
+   }
+  },
+  "26": {
+   "request": {
+    "request_time": "2021-03-30T20:10:00.000Z",
+    "request_payload": "460000"
+   },
+   "response": {
+    "device_group_no": 100,
+    "sub_device_no": 3,
+    "variant_no": 1,
+    "major_part_of_sw_version": 2,
+    "minor_part_of_sw_version": 1,
+    "build_no": 1,
+    "response_time": "2021-03-30T20:11:00.000Z",
+    "response_payload": "47000b0064000003010201010000"
+   }
+  },
+  "31": {
+   "request": {
+    "request_time": "2021-06-01T18:00:00.000Z",
+    "request_payload": "500000"
+   },
+   "response": {
+    "mower_main_state": 9,
+    "mower_sub_state": 0,
+    "next_start": 4294967295,
+    "battery_status": 80,
+    "status_flags": 19,
+    "wireless_connection_status": 1,
+    "signal_quality": 42,
+    "source_for_next_start": 0,
+    "notification_to_backend": 0,
+    "response_time": "2021-06-01T18:01:00.000Z",
+    "response_payload": "510010000900ffffffff501300012a00000000"
+   }
+  },
+  "32": {
+   "request": {
+    "mower_main_state": 2,
+    "next_start": 1622710800,
+    "battery_status": 88,
+    "source_for_next_start": 2,
+    "notification_to_backend": 0,
+    "request_time": "2021-06-02T17:20:00.000Z",
+    "request_payload": "52000a02109ab8605802000000"
+   },
+   "response": {
+    "response_time": "2021-06-02T17:21:00.000Z",
+    "response_payload": "53000100"
+   }
+  },
+  "33": {
+   "request": {
+    "current_mower_main_state": 9,
+    "event_id": 13,
+    "timestamp_for_error": 1622577600,
+    "previous_mower_main_state": 9,
+    "mower_sub_state": 0,
+    "pitch_angle": 30,
+    "roll_angle": 5,
+    "event_specific_data_1": 1,
+    "event_specific_data_2": 2,
+    "notification_to_backend": 0,
+    "request_time": "2021-06-01T20:00:00.000Z",
+    "request_payload": "560016090d00c091b66009001e050100000002000000000000"
+   },
+   "response": {
+    "response_time": "2021-06-01T20:01:00.000Z",
+    "response_payload": "57000100"
+   }
+  },
+  "34": {
+   "request": {
+    "hdop": "0.5",
+    "latitude": 10.0,
+    "longitude": -30.0,
+    "request_time": "2021-06-02T17:20:00.000Z",
+    "request_payload": "5a000900e1f505005d1eee05"
+   },
+   "response": {
+    "response_time": "2021-06-02T17:21:00.000Z",
+    "response_payload": "5b000100"
+   }
+  },
+  "48": {
+   "request": {
+    "request_time": "2021-06-02T00:40:00.000Z",
+    "request_payload": "7c0000"
+   },
+   "response": {
+    "last_reset_of_list": 0,
+    "cutting_time": 3404520,
+    "running_time": 4000000,
+    "charging_time": 3000000,
+    "no_of_charges": 0,
+    "no_of_fatal_error": 12,
+    "response_time": "2021-06-02T00:41:00.000Z",
+    "response_payload": "7d00150000000000e8f2330000093d00c0c62d0000000c00"
+   }
+  },
+  "52": {
+   "request": {
+    "index": 12,
+    "number_of_events": 11,
+    "request_time": "2021-06-01T23:00:00.000Z",
+    "request_payload": "8400020c0b"
+   },
+   "response": {
+    "data": [
+     {
+      "severity": 9,
+      "event_id": 13,
+      "timestamp": 1621505700,
+      "previous_mower_main_state": 4,
+      "mower_sub_state": 0,
+      "pitch_angle": 21,
+      "roll_angle": 4,
+      "log_data_1": 1,
+      "log_data_2": 2
+     },
+     {
+      "severity": 9,
+      "event_id": 53,
+      "timestamp": 1622392200,
+      "previous_mower_main_state": 4,
+      "mower_sub_state": 0,
+      "pitch_angle": 2,
+      "roll_angle": 1,
+      "log_data_1": 1,
+      "log_data_2": 2
+     },
+     {
+      "severity": 9,
+      "event_id": 47,
+      "timestamp": 1621926300,
+      "previous_mower_main_state": 6,
+      "mower_sub_state": 1,
+      "pitch_angle": 0,
+      "roll_angle": 0,
+      "log_data_1": 1,
+      "log_data_2": 2
+     },
+     {
+      "severity": 9,
+      "event_id": 2,
+      "timestamp": 1620648000,
+      "previous_mower_main_state": 4,
+      "mower_sub_state": 0,
+      "pitch_angle": 3,
+      "roll_angle": 2,
+      "log_data_1": 1,
+      "log_data_2": 2
+     },
+     {
+      "severity": 9,
+      "event_id": 40,
+      "timestamp": 1619862300,
+      "previous_mower_main_state": 4,
+      "mower_sub_state": 0,
+      "pitch_angle": 1,
+      "roll_angle": 0,
+      "log_data_1": 1,
+      "log_data_2": 2
+     },
+     {
+      "severity": 10,
+      "event_id": 60,
+      "timestamp": 1618928400,
+      "previous_mower_main_state": 7,
+      "mower_sub_state": 0,
+      "pitch_angle": 0,
+      "roll_angle": 0,
+      "log_data_1": 1,
+      "log_data_2": 2
+     },
+     {
+      "severity": 9,
+      "event_id": 67,
+      "timestamp": 1618042200,
+      "previous_mower_main_state": 1,
+      "mower_sub_state": 0,
+      "pitch_angle": 0,
+      "roll_angle": 0,
+      "log_data_1": 1,
+      "log_data_2": 2
+     },
+     {
+      "severity": 11,
+      "event_id": 63,
+      "timestamp": 1615788000,
+      "previous_mower_main_state": 0,
+      "mower_sub_state": 0,
+      "pitch_angle": 0,
+      "roll_angle": 0,
+      "log_data_1": 1,
+      "log_data_2": 2
+     },
+     {
+      "severity": 10,
+      "event_id": 31,
+      "timestamp": 1599642540,
+      "previous_mower_main_state": 1,
+      "mower_sub_state": 0,
+      "pitch_angle": 0,
+      "roll_angle": 0,
+      "log_data_1": 1,
+      "log_data_2": 2
+     },
+     {
+      "severity": 10,
+      "event_id": 60,
+      "timestamp": 1596874080,
+      "previous_mower_main_state": 7,
+      "mower_sub_state": 0,
+      "pitch_angle": 0,
+      "roll_angle": 0,
+      "log_data_1": 1,
+      "log_data_2": 2
+     },
+     {
+      "severity": 11,
+      "event_id": 63,
+      "timestamp": 1562483220,
+      "previous_mower_main_state": 0,
+      "mower_sub_state": 0,
+      "pitch_angle": 0,
+      "roll_angle": 0,
+      "log_data_1": 1,
+      "log_data_2": 2
+     }
+    ],
+    "response_time": "2021-06-01T23:01:00.000Z",
+    "response_payload": "8500d200090d00a436a66004001504010000000200000009350088bdb360040002010100000002000000092f009ca1ac60060100000100000002000000090200402099600400030201000000020000000928001c238d600400010001000000020000000a3c0010e37e60070000000100000002000000094300585d71600100000001000000020000000b3f00e0f74e600000000001000000020000000a1f00ac9b585f0100000001000000020000000a3c00605d2e5f0700000001000000020000000b3f00149a215d000000000100000002000000"
+   }
+  },
+  "55": {
+   "request": {
+    "min_distance_to_wire": 5,
+    "max_distance_to_wire": 9,
+    "request_time": "2021-06-01T14:40:00.000Z",
+    "request_payload": "8a00020509"
+   },
+   "response": {
+    "min_distance_to_boundary_wire": 5,
+    "max_distance_to_boundary_wire": 9,
+    "min_distance_to_guide_wire_1_wire": 1,
+    "max_distance_to_guide_wire_1_wire": 3,
+    "min_distance_to_guide_wire_2_wire": 2,
+    "max_distance_to_guide_wire_2_wire": 7,
+    "response_time": "2021-06-01T14:41:00.000Z",
+    "response_payload": "8b000700050901030207"
+   }
+  },
+  "56": {
+   "request": {
+    "min_distance_to_wire": 1,
+    "max_distance_to_wire": 3,
+    "request_time": "2021-06-01T14:30:00.000Z",
+    "request_payload": "8c00020103"
+   },
+   "response": {
+    "min_distance_to_boundary_wire": 5,
+    "max_distance_to_boundary_wire": 6,
+    "min_distance_to_guide_wire_1_wire": 1,
+    "max_distance_to_guide_wire_1_wire": 3,
+    "min_distance_to_guide_wire_2_wire": 2,
+    "max_distance_to_guide_wire_2_wire": 7,
+    "response_time": "2021-06-01T14:31:00.000Z",
+    "response_payload": "8d000700050601030207"
+   }
+  },
+  "58": {
+   "request": {
+    "start_position_how": 1,
+    "start_position_distance": 120,
+    "start_position_how_often": 40,
+    "request_time": "2021-06-01T13:00:00.000Z",
+    "request_payload": "9000050178002800"
+   },
+   "response": {
+    "start_position_1_how": 1,
+    "start_position_1_distance": 120,
+    "start_position_1_how_often": 40,
+    "start_position_2_how": 0,
+    "start_position_2_distance": 0,
+    "start_position_2_how_often": 0,
+    "start_position_3_how": 0,
+    "start_position_3_distance": 0,
+    "start_position_3_how_often": 0,
+    "start_position_4_how": 0,
+    "start_position_4_distance": 0,
+    "start_position_4_how_often": 0,
+    "start_position_5_how": 0,
+    "start_position_5_distance": 0,
+    "start_position_5_how_often": 0,
+    "response_time": "2021-06-01T13:01:00.000Z",
+    "response_payload": "91001a0001780028000000000000000000000000000000000000000000"
+   }
+  },
+  "59": {
+   "request": {
+    "start_position_how": 0,
+    "start_position_distance": 15,
+    "start_position_how_often": 20,
+    "request_time": "2021-05-28T20:40:00.000Z",
+    "request_payload": "920005000f001400"
+   },
+   "response": {
+    "start_position_1_how": 1,
+    "start_position_1_distance": 120,
+    "start_position_1_how_often": 40,
+    "start_position_2_how": 0,
+    "start_position_2_distance": 15,
+    "start_position_2_how_often": 20,
+    "start_position_3_how": 0,
+    "start_position_3_distance": 0,
+    "start_position_3_how_often": 0,
+    "start_position_4_how": 0,
+    "start_position_4_distance": 0,
+    "start_position_4_how_often": 0,
+    "start_position_5_how": 0,
+    "start_position_5_distance": 0,
+    "start_position_5_how_often": 0,
+    "response_time": "2021-05-28T20:41:00.000Z",
+    "response_payload": "93001a000178002800000f001400000000000000000000000000000000"
+   }
+  },
+  "60": {
+   "request": {
+    "start_position_how": 2,
+    "start_position_distance": 30,
+    "start_position_how_often": 10,
+    "request_time": "2021-05-28T20:50:00.000Z",
+    "request_payload": "940005021e000a00"
+   },
+   "response": {
+    "start_position_1_how": 0,
+    "start_position_1_distance": 60,
+    "start_position_1_how_often": 40,
+    "start_position_2_how": 0,
+    "start_position_2_distance": 15,
+    "start_position_2_how_often": 20,
+    "start_position_3_how": 2,
+    "start_position_3_distance": 30,
+    "start_position_3_how_often": 10,
+    "start_position_4_how": 0,
+    "start_position_4_distance": 0,
+    "start_position_4_how_often": 0,
+    "start_position_5_how": 0,
+    "start_position_5_distance": 0,
+    "start_position_5_how_often": 0,
+    "response_time": "2021-05-28T20:51:00.000Z",
+    "response_payload": "95001a00003c002800000f001400021e000a0000000000000000000000"
+   }
+  },
+  "65": {
+   "request": {
+    "delay_time_boundary_wire": 4,
+    "request_time": "2021-06-01T11:20:00.000Z",
+    "request_payload": "a2000104"
+   },
+   "response": {
+    "response_time": "2021-06-01T11:21:00.000Z",
+    "response_payload": "a3000100"
+   }
+  },
+  "66": {
+   "request": {
+    "request_time": "2021-06-01T14:50:00.000Z",
+    "request_payload": "a40000"
+   },
+   "response": {
+    "delay_time_boundary_wire": 4,
+    "response_time": "2021-06-01T14:51:00.000Z",
+    "response_payload": "a500020004"
+   }
+  },
+  "67": {
+   "request": {
+    "delay_time_guide_wire_1": 255,
+    "request_time": "2021-05-30T06:00:00.000Z",
+    "request_payload": "a60001ff"
+   },
+   "response": {
+    "response_time": "2021-05-30T06:01:00.000Z",
+    "response_payload": "a7000100"
+   }
+  },
+  "68": {
+   "request": {
+    "request_time": "2021-06-01T14:51:00.000Z",
+    "request_payload": "a80000"
+   },
+   "response": {
+    "delay_time_guide_wire_1": 0,
+    "response_time": "2021-06-01T14:52:00.000Z",
+    "response_payload": "a900020000"
+   }
+  },
+  "79": {
+   "request": {
+    "enable_start_position_1": 1,
+    "request_time": "2021-05-28T21:00:00.000Z",
+    "request_payload": "be000101"
+   },
+   "response": {
+    "response_time": "2021-05-28T21:01:00.000Z",
+    "response_payload": "bf000100"
+   }
+  },
+  "80": {
+   "request": {
+    "request_time": "2021-06-01T14:52:00.000Z",
+    "request_payload": "c00000"
+   },
+   "response": {
+    "enable_start_position_1": 1,
+    "response_time": "2021-06-01T14:53:00.000Z",
+    "response_payload": "c100020001"
+   }
+  },
+  "81": {
+   "request": {
+    "enable_start_position_2": 1,
+    "request_time": "2021-05-28T21:01:00.000Z",
+    "request_payload": "c2000101"
+   },
+   "response": {
+    "response_time": "2021-05-28T21:02:00.000Z",
+    "response_payload": "c3000100"
+   }
+  },
+  "82": {
+   "request": {
+    "request_time": "2021-06-01T14:53:00.000Z",
+    "request_payload": "c40000"
+   },
+   "response": {
+    "enable_start_position_2": 0,
+    "response_time": "2021-06-01T14:54:00.000Z",
+    "response_payload": "c500020000"
+   }
+  },
+  "83": {
+   "request": {
+    "enable_start_position_3": 1,
+    "request_time": "2021-05-28T21:02:00.000Z",
+    "request_payload": "c6000101"
+   },
+   "response": {
+    "response_time": "2021-05-28T21:03:00.000Z",
+    "response_payload": "c7000100"
+   }
+  },
+  "84": {
+   "request": {
+    "request_time": "2021-06-01T14:54:00.000Z",
+    "request_payload": "c80000"
+   },
+   "response": {
+    "enable_start_position_3": 0,
+    "response_time": "2021-06-01T14:55:00.000Z",
+    "response_payload": "c900020000"
+   }
+  },
+  "86": {
+   "request": {
+    "request_time": "2021-06-01T14:55:00.000Z",
+    "request_payload": "cc0000"
+   },
+   "response": {
+    "enable_start_position_4": 0,
+    "response_time": "2021-06-01T14:56:00.000Z",
+    "response_payload": "cd00020000"
+   }
+  },
+  "88": {
+   "request": {
+    "request_time": "2021-06-01T14:56:00.000Z",
+    "request_payload": "d00000"
+   },
+   "response": {
+    "enable_start_position_5": 0,
+    "response_time": "2021-06-01T14:57:00.000Z",
+    "response_payload": "d100020000"
+   }
+  },
+  "89": {
+   "request": {
+    "drive_past_wire_distance": 250,
+    "request_time": "2021-06-01T15:10:00.000Z",
+    "request_payload": "d20002fa00"
+   },
+   "response": {
+    "response_time": "2021-06-01T15:11:00.000Z",
+    "response_payload": "d3000100"
+   }
+  },
+  "90": {
+   "request": {
+    "request_time": "2021-06-01T15:00:00.000Z",
+    "request_payload": "d400020000"
+   },
+   "response": {
+    "drive_past_wire_distance": 200,
+    "response_time": "2021-06-01T15:01:00.000Z",
+    "response_payload": "d5000300c800"
+   }
+  },
+  "95": {
+   "request": {
+    "request_time": "2021-06-01T17:59:00.000Z",
+    "request_payload": "e200020000"
+   },
+   "response": {
+    "response_time": "2021-06-01T18:00:00.000Z",
+    "response_payload": "e3000100"
+   }
+  },
+  "96": {
+   "request": {
+    "override_timer": 0,
+    "request_time": "2021-06-01T16:20:00.000Z",
+    "request_payload": "e4000400000000"
+   },
+   "response": {
+    "response_time": "2021-06-01T16:21:00.000Z",
+    "response_payload": "e5000100"
+   }
+  },
+  "97": {
+   "request": {
+    "park_rime": 60,
+    "request_time": "2021-06-01T16:30:00.000Z",
+    "request_payload": "e600023c00"
+   },
+   "response": {
+    "response_time": "2021-06-01T16:31:00.000Z",
+    "response_payload": "e7000100"
+   }
+  },
+  "117": {
+   "request": {
+    "mower_main_application_major_sw_version": 3,
+    "mower_main_application_minor_sw_version": 21,
+    "mower_main_application_build_no": 1577836800,
+    "mower_cutting_application_major_sw_version": 2,
+    "mower_cutting_application_minor_sw_version": 1,
+    "mower_cutting_application_build_no": 1,
+    "mower_cs_application_major_sw_version": 4,
+    "mower_cs_application_minor_sw_version": 5,
+    "mower_cs_application_build_no": 1,
+    "request_time": "2021-06-02T09:00:00.000Z",
+    "request_payload": "220112031500e10b5e020101000000040501000000"
+   },
+   "response": {
+    "sw_update": 1,
+    "response_time": "2021-06-02T09:01:00.000Z",
+    "response_payload": "2301020001"
+   }
+  },
+  "122": {
+   "request": {
+    "request_time": "2021-06-01T14:20:00.000Z",
+    "request_payload": "380100"
+   },
+   "response": {
+    "min_distance_to_boundary_wire": 5,
+    "max_distance_to_boundary_wire": 6,
+    "min_distance_to_guide_wire_1": 1,
+    "max_distance_to_guide_wire_1": 1,
+    "min_distance_to_guide_wire_2": 2,
+    "max_distance_to_guide_wire_2": 7,
+    "response_time": "2021-06-01T14:21:00.000Z",
+    "response_payload": "39010700050601010207"
+   }
+  },
+  "123": {
+   "request": {
+    "request_time": "2021-06-01T13:10:00.000Z",
+    "request_payload": "3a0100"
+   },
+   "response": {
+    "start_position_1_how": 1,
+    "start_position_1_distance": 120,
+    "start_position_1_how_often": 40,
+    "start_position_2_how": 0,
+    "start_position_2_distance": 0,
+    "start_position_2_how_often": 0,
+    "start_position_3_how": 0,
+    "start_position_3_distance": 0,
+    "start_position_3_how_often": 0,
+    "start_position_4_how": 0,
+    "start_position_4_distance": 0,
+    "start_position_4_how_often": 0,
+    "start_position_5_how": 0,
+    "start_position_5_distance": 0,
+    "start_position_5_how_often": 0,
+    "response_time": "2021-06-01T13:11:00.000Z",
+    "response_payload": "3b011a0001780028000000000000000000000000000000000000000000"
+   }
+  },
+  "124": {
+   "request": {
+    "monday_timer_1_start_time_hour": 10,
+    "monday_timer_1_start_time_minute": 0,
+    "monday_timer_1_length_minutes": 180,
+    "monday_timer_1_timer_mode": 1,
+    "monday_timer_2_start_time_hour": 0,
+    "monday_timer_2_start_time_minute": 0,
+    "monday_timer_2_length_minutes": 0,
+    "monday_timer_2_timer_mode": 0,
+    "tuesday_timer_1_start_time_hour": 10,
+    "tuesday_timer_1_start_time_minute": 0,
+    "tuesday_timer_1_length_minutes": 180,
+    "tuesday_timer_1_timer_mode": 1,
+    "tuesday_timer_2_start_time_hour": 0,
+    "tuesday_timer_2_start_time_minute": 0,
+    "tuesday_timer_2_length_minutes": 0,
+    "tuesday_timer_2_timer_mode": 0,
+    "wednesday_timer_1_start_time_hour": 10,
+    "wednesday_timer_1_start_time_minute": 0,
+    "wednesday_timer_1_length_minutes": 180,
+    "wednesday_timer_1_timer_mode": 1,
+    "wednesday_timer_2_start_time_hour": 0,
+    "wednesday_timer_2_start_time_minute": 0,
+    "wednesday_timer_2_length_minutes": 0,
+    "wednesday_timer_2_timer_mode": 0,
+    "thursday_timer_1_start_time_hour": 10,
+    "thursday_timer_1_start_time_minute": 0,
+    "thursday_timer_1_length_minutes": 180,
+    "thursday_timer_1_timer_mode": 1,
+    "thursday_timer_2_start_time_hour": 0,
+    "thursday_timer_2_start_time_minute": 0,
+    "thursday_timer_2_length_minutes": 0,
+    "thursday_timer_2_timer_mode": 0,
+    "friday_timer_1_start_time_hour": 10,
+    "friday_timer_1_start_time_minute": 0,
+    "friday_timer_1_length_minutes": 180,
+    "friday_timer_1_timer_mode": 1,
+    "friday_timer_2_start_time_hour": 0,
+    "friday_timer_2_start_time_minute": 0,
+    "friday_timer_2_length_minutes": 0,
+    "friday_timer_2_timer_mode": 0,
+    "saturday_timer_1_start_time_hour": 0,
+    "saturday_timer_1_start_time_minute": 0,
+    "saturday_timer_1_length_minutes": 0,
+    "saturday_timer_1_timer_mode": 0,
+    "saturday_timer_2_start_time_hour": 0,
+    "saturday_timer_2_start_time_minute": 0,
+    "saturday_timer_2_length_minutes": 0,
+    "saturday_timer_2_timer_mode": 0,
+    "sunday_timer_1_start_time_hour": 0,
+    "sunday_timer_1_start_time_minute": 0,
+    "sunday_timer_1_length_minutes": 0,
+    "sunday_timer_1_timer_mode": 0,
+    "sunday_timer_2_start_time_hour": 0,
+    "sunday_timer_2_start_time_minute": 0,
+    "sunday_timer_2_length_minutes": 0,
+    "sunday_timer_2_timer_mode": 0,
+    "request_time": "2021-06-01T21:20:00.000Z",
+    "request_payload": "4001460a00b4000100000000000a00b4000100000000000a00b4000100000000000a00b4000100000000000a00b4000100000000000000000000000000000000000000000000000000"
+   },
+   "response": {
+    "response_time": "2021-06-01T21:21:00.000Z",
+    "response_payload": "41010100"
+   }
+  },
+  "125": {
+   "request": {
+    "request_time": "2021-06-02T00:30:00.000Z",
+    "request_payload": "420100"
+   },
+   "response": {
+    "monday_timer_1_start_time_hour": 11,
+    "monday_timer_1_start_time_minute": 0,
+    "monday_timer_1_length_minutes": 180,
+    "monday_timer_1_timer_mode": 1,
+    "monday_timer_2_start_time_hour": 0,
+    "monday_timer_2_start_time_minute": 0,
+    "monday_timer_2_length_minutes": 0,
+    "monday_timer_2_timer_mode": 0,
+    "tuesday_timer_1_start_time_hour": 11,
+    "tuesday_timer_1_start_time_minute": 0,
+    "tuesday_timer_1_length_minutes": 180,
+    "tuesday_timer_1_timer_mode": 1,
+    "tuesday_timer_2_start_time_hour": 0,
+    "tuesday_timer_2_start_time_minute": 0,
+    "tuesday_timer_2_length_minutes": 0,
+    "tuesday_timer_2_timer_mode": 0,
+    "wednesday_timer_1_start_time_hour": 11,
+    "wednesday_timer_1_start_time_minute": 0,
+    "wednesday_timer_1_length_minutes": 180,
+    "wednesday_timer_1_timer_mode": 1,
+    "wednesday_timer_2_start_time_hour": 0,
+    "wednesday_timer_2_start_time_minute": 0,
+    "wednesday_timer_2_length_minutes": 0,
+    "wednesday_timer_2_timer_mode": 0,
+    "thursday_timer_1_start_time_hour": 11,
+    "thursday_timer_1_start_time_minute": 0,
+    "thursday_timer_1_length_minutes": 180,
+    "thursday_timer_1_timer_mode": 1,
+    "thursday_timer_2_start_time_hour": 0,
+    "thursday_timer_2_start_time_minute": 0,
+    "thursday_timer_2_length_minutes": 0,
+    "thursday_timer_2_timer_mode": 0,
+    "friday_timer_1_start_time_hour": 0,
+    "friday_timer_1_start_time_minute": 0,
+    "friday_timer_1_length_minutes": 0,
+    "friday_timer_1_timer_mode": 0,
+    "friday_timer_2_start_time_hour": 0,
+    "friday_timer_2_start_time_minute": 0,
+    "friday_timer_2_length_minutes": 0,
+    "friday_timer_2_timer_mode": 0,
+    "saturday_timer_1_start_time_hour": 0,
+    "saturday_timer_1_start_time_minute": 0,
+    "saturday_timer_1_length_minutes": 0,
+    "saturday_timer_1_timer_mode": 0,
+    "saturday_timer_2_start_time_hour": 0,
+    "saturday_timer_2_start_time_minute": 0,
+    "saturday_timer_2_length_minutes": 0,
+    "saturday_timer_2_timer_mode": 0,
+    "sunday_timer_1_start_time_hour": 0,
+    "sunday_timer_1_start_time_minute": 0,
+    "sunday_timer_1_length_minutes": 0,
+    "sunday_timer_1_timer_mode": 0,
+    "sunday_timer_2_start_time_hour": 0,
+    "sunday_timer_2_start_time_minute": 0,
+    "sunday_timer_2_length_minutes": 0,
+    "sunday_timer_2_timer_mode": 0,
+    "response_time": "2021-06-02T00:31:00.000Z",
+    "response_payload": "430147000b00b4000100000000000b00b4000100000000000b00b4000100000000000b00b400010000000000000000000000000000000000000000000000000000000000000000000000"
+   }
+  },
+  "130": {
+   "request": {
+    "request_time": "2021-06-02T00:31:00.000Z",
+    "request_payload": "4c0100"
+   },
+   "response": {
+    "time_minute": 0,
+    "override_option": 0,
+    "response_time": "2021-06-02T00:32:00.000Z",
+    "response_payload": "4d010400000000"
+   }
+  },
+  "137": {
+   "request": {
+    "park_time": 120,
+    "park_reason": 1,
+    "request_time": "2021-05-30T22:40:00.000Z",
+    "request_payload": "8c010478000100"
+   },
+   "response": {
+    "response_time": "2021-05-30T22:41:00.000Z",
+    "response_payload": "8d010100"
+   }
+  },
+  "159": {
+   "request": {
+    "start_position": 9,
+    "distance_to_wire": 3,
+    "request_time": "2021-06-01T11:30:00.000Z",
+    "request_payload": "a4010409030000"
+   },
+   "response": {
+    "response_time": "2021-06-01T11:31:00.000Z",
+    "response_payload": "a5010100"
+   }
+  }
+ }
+}
