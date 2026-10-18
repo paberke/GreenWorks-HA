@@ -126,7 +126,7 @@ Außerdem:
 
 ## Mitwirkende
 
-- **[paberke](https://github.com/paberke)** – Idee, Entscheidungen zum Funktionsumfang, Kontakt mit Greenworks
+- **[paberke](https://github.com/paberke)** – Idee, Entscheidungen zum Funktionsumfang, Kontakt mit Greenworks, Betreuung des Projekts
 - **Claude (KI-Assistent von Anthropic)** – Programmierung, automatische Tests, Dokumentation
 
 ## Danksagung
@@ -244,7 +244,7 @@ The version history is in the German section above ("Versionen").
 
 ## Contributors
 
-- **[paberke](https://github.com/paberke)** – idea, feature decisions, contact with Greenworks Kontakt mit Greenworks, Betreuung des Projekts
+- **[paberke](https://github.com/paberke)** – idea, feature decisions, contact with Greenworks, project maintenance
 - **Claude (AI assistant by Anthropic)** – programming, automated tests, documentation
 
 ## Credits
