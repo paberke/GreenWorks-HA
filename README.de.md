@@ -15,7 +15,7 @@ Die Integration liest deinen Greenworks-Mähroboter über die Greenworks-Cloud a
 | Mäher | Getestet |
 |---|---|
 | Greenworks **Optimow 10** | im täglichen Betrieb |
-| Cramer **RM1000** und **RM1500** (mit der Greenworks-App) | von Nutzern gemeldet |
+| Cramer **RM1000** und **RM1500** (mit der Greenworks-App) | von einem Nutzer gemeldet |
 
 Andere Greenworks-/Cramer-Mähroboter, die mit der Greenworks-App laufen, funktionieren wahrscheinlich auch. **Cramer-Flottenkonten** (`fleet.cramertools.com`) sind ein eigener Dienst und werden **nicht** unterstützt. Wenn du ein anderes Modell ausprobierst, [gib uns gern Bescheid](https://github.com/paberke/GreenWorks-HA/issues/new/choose).
 
