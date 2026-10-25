@@ -75,8 +75,11 @@ async def test_device_data(hass, aioclient_mock):
     dps["21"] = json.dumps({"request": {"request_time": "2026-03-07T09:30:00Z"}, "response": {
         "mower_pn": 400000001, "mower_revision": 1, "mower_production_time": 1579046400}})
     await _setup(hass, aioclient_mock, datapoints=dps)
+    entry = hass.config_entries.async_entries(DOMAIN)[0]
     device = next(
-        d for d in dr.async_get(hass).devices.values() if (DOMAIN, str(DID)) in d.identifiers
+        d
+        for d in dr.async_entries_for_config_entry(dr.async_get(hass), entry.entry_id)
+        if (DOMAIN, str(DID)) in d.identifiers
     )
     assert device.model_id == "400000001"
     assert device.hw_version == "Rev. 1 (2020-01)"
