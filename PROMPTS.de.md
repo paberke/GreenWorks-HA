@@ -43,6 +43,8 @@ für meinen Greenworks-Mähroboter. Wichtig:
   sensor.mein_maeher_messer_laufzeit (h), binary_sensor.mein_maeher_messerwechsel_fallig
     (Attribute limit, remaining)
   switch.mein_maeher_winterpause (ändert nur die Anzeige in Home Assistant, nichts am Mäher)
+  binary_sensor.mein_maeher_geofence zeigt nur, ob der Diebstahlschutz eingeschaltet ist, NICHT ob
+    der Mäher den Bereich verlassen hat (dafür: sensor.mein_maeher_status = alarm)
   Optional, wenn eingeschaltet: sensor.mein_maeher_letzte_fehlermeldung, sensor.mein_maeher_mahplan,
     calendar.mein_maeher_mahplan, device_tracker.mein_maeher_position
 - Der Mäher stellt Sommer-/Winterzeit nicht selbst um; das passiert nur in der Greenworks-App.
