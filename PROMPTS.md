@@ -44,7 +44,8 @@ for my Greenworks robotic mower. Important:
     (attributes limit, remaining)
   switch.my_mower_winter_pause (only changes what Home Assistant shows, nothing on the mower)
   binary_sensor.my_mower_geofence only shows whether anti-theft protection is switched on, NOT
-    whether the mower has left the area (for that: sensor.my_mower_status = alarm)
+    whether the mower has left the area (that probably shows as sensor.my_mower_status = alarm,
+    not yet confirmed live)
   Optional, if enabled: sensor.my_mower_last_error_message, sensor.my_mower_mowing_schedule,
     calendar.my_mower_mowing_schedule, device_tracker.my_mower_position
 - The mower does not switch between summer and winter time by itself; only the Greenworks app does.
