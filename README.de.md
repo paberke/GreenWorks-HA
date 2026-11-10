@@ -277,6 +277,7 @@ Was sich in welcher Version geändert hat: [Releases](https://github.com/paberke
 ## Mitwirkende
 
 - **[paberke](https://github.com/paberke)** – Idee, Entscheidungen zum Funktionsumfang, Kontakt mit Greenworks, Betreuung des Projekts
+- **Nutzerinnen und Nutzer** – Tests und Rückmeldungen. Danke!
 - **Claude (KI-Assistent von Anthropic)** – Programmierung, automatische Tests, Dokumentation
 
 ## Danksagung

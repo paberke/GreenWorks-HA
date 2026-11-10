@@ -271,6 +271,7 @@ What changed in each version: [Releases](https://github.com/paberke/GreenWorks-H
 ## Contributors
 
 - **[paberke](https://github.com/paberke)** – idea, feature decisions, contact with Greenworks, project maintenance
+- **Users** – testing and feedback. Thank you!
 - **Claude (AI assistant by Anthropic)** – programming, automated tests, documentation
 
 ## Credits
