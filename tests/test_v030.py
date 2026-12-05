@@ -94,7 +94,7 @@ async def test_new_install_with_groups(hass, aioclient_mock):
 async def test_existing_install_keeps_everything(hass, aioclient_mock):
     """Bestehende Einrichtung (vor 0.3.0): alles bleibt, nur der Kalender ist neu und aus."""
     entry = await _setup(hass, aioclient_mock)
-    assert entry.minor_version == 2
+    assert entry.minor_version == 3
     assert entry.options[CONF_GROUPS] == ["errors_detailed", "statistics", "app_settings", "diagnostics"]
     for domain, key in (("sensor", "schedule"), ("sensor", "cutting_time"), ("sensor", "software"),
                         ("sensor", "last_error"), ("binary_sensor", "rain_sensor")):
