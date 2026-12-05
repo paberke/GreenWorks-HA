@@ -382,11 +382,10 @@ async def test_diagnostics_hide_pin(hass, aioclient_mock):
     text = json.dumps(diag, default=str)
     assert "8357" not in text and "a520" not in text
     assert diag["options"]["pin"] == "**REDACTED**"
-    assert "e40004**REDACTED**" in text
-    assert diagnostics._hide_pin({"request_payload": "DA0104ffff1234"}) == {
-        "request_payload": "DA0104**REDACTED**"}
-    assert diagnostics._hide_pin([{"request_payload": "e60002feff"}]) == [
-        {"request_payload": "e60002feff"}]
+    # ab 0.6.7: alle Hex-Befehle sind ausgeblendet (nicht nur die mit PIN)
+    raw = diag["mowers"]["mower_1"]["raw_datapoints"]["96"]["request"]
+    assert raw["request_payload"] == "**REDACTED**"
+    assert raw["request_time"] == "2026-11-01T10:00:00Z"
 
 
 async def test_set_schedule_save_without_confirmation_but_saved(hass, aioclient_mock, monkeypatch):
