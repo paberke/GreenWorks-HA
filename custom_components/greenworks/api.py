@@ -685,7 +685,7 @@ class GreenworksClient:
     async def async_get_mowers(self) -> dict[int, GreenworksMower]:
         """Alle Maeher des Kontos mit aktuellen Daten abrufen."""
         result: dict[int, GreenworksMower] = {}
-        for device in await self.async_get_devices():
+        for number, device in enumerate(await self.async_get_devices(), 1):
             pid, did = device.get("product_id"), device.get("id")
             if pid is None or did is None:
                 continue
@@ -694,7 +694,8 @@ class GreenworksClient:
             except GreenworksAuthError:
                 raise
             except GreenworksError as err:
-                _LOGGER.debug("Eigenschaften fuer %s nicht abrufbar: %s", did, err)
+                # Im Log nie die Geraetenummer der Cloud, nur die laufende Nummer
+                _LOGGER.debug("Eigenschaften fuer Maeher %s nicht abrufbar: %s", number, err)
                 properties = {}
             datapoints = await self._async_get(f"product/{pid}/v_device/{did}")
             mower = build_mower(
@@ -706,4 +707,4 @@ class GreenworksClient:
         return result
 
 
-# Version 0.6.7
+# Version 0.6.8
