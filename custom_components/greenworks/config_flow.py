@@ -165,9 +165,15 @@ class GreenworksConfigFlow(ConfigFlow, domain=DOMAIN):
                 entry.data[CONF_EMAIL], user_input[CONF_PASSWORD]
             )
             if not errors:
-                return self.async_update_reload_and_abort(
-                    entry, data_updates={CONF_PASSWORD: user_input[CONF_PASSWORD]}
-                )
+                password = {CONF_PASSWORD: user_input[CONF_PASSWORD]}
+                if entry.update_listeners:
+                    # Integration laeuft: ihr Update-Listener laedt nach dem
+                    # Speichern selbst neu (HA meldet sonst doppeltes Neuladen)
+                    self.hass.config_entries.async_update_entry(
+                        entry, data={**entry.data, **password}
+                    )
+                    return self.async_abort(reason="reauth_successful")
+                return self.async_update_reload_and_abort(entry, data_updates=password)
         return self.async_show_form(
             step_id="reauth_confirm",
             data_schema=vol.Schema({vol.Required(CONF_PASSWORD): str}),
