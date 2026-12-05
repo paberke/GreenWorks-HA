@@ -57,6 +57,7 @@ from .const import (
     OPTIONAL_GROUPS,
     OUTAGE_GRACE_RANGE,
     SCAN_INTERVAL_RANGE,
+    TITLE,
 )
 
 _LOGGER = logging.getLogger(__name__)
@@ -77,7 +78,8 @@ class GreenworksConfigFlow(ConfigFlow, domain=DOMAIN):
 
     VERSION = 1
     # 1.2: Gruppen in den Optionen (ab 0.3.0)
-    MINOR_VERSION = 2
+    # 1.3: Titel ohne E-Mail-Adresse (ab 0.6.6)
+    MINOR_VERSION = 3
 
     def __init__(self) -> None:
         self._data: dict[str, Any] = {}
@@ -126,7 +128,8 @@ class GreenworksConfigFlow(ConfigFlow, domain=DOMAIN):
             if not errors:
                 await self.async_set_unique_id(str(user_id))
                 self._abort_if_unique_id_configured()
-                self._title = f"Greenworks ({email})"
+                # Keine E-Mail im Titel (Datenschutz, z. B. bei Screenshots)
+                self._title = TITLE
                 self._data = {CONF_EMAIL: email, CONF_PASSWORD: user_input[CONF_PASSWORD]}
                 return await self.async_step_groups()
         return self.async_show_form(
@@ -280,4 +283,4 @@ class GreenworksOptionsFlow(OptionsFlow):
         )
 
 
-# Version 0.6.5
+# Version 0.6.6

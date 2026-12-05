@@ -17,6 +17,7 @@ from .const import (
     DOMAIN,
     ENTITY_GROUPS,
     REMOVED_ENTITIES,
+    TITLE,
 )
 from .control import GreenworksControl
 from .coordinator import (
@@ -42,12 +43,20 @@ PLATFORMS: list[Platform] = [
 
 
 async def async_migrate_entry(hass: HomeAssistant, entry: GreenworksConfigEntry) -> bool:
-    """Bestehende Einrichtungen auf 0.3.0 heben: alle bisherigen Gruppen bleiben an."""
+    """Bestehende Einrichtungen anheben (1.2: Gruppen ab 0.3.0, 1.3: Titel ab 0.6.6)."""
     if entry.version == 1 and entry.minor_version < 2:
         options = dict(entry.options)
         options.setdefault(CONF_GROUPS, list(DEFAULT_GROUPS_EXISTING))
         hass.config_entries.async_update_entry(entry, options=options, minor_version=2)
         _LOGGER.debug("Greenworks-Einrichtung auf Version 1.2 umgestellt")
+    if entry.version == 1 and entry.minor_version < 3:
+        # Bis 0.6.5 stand die E-Mail-Adresse im Titel. Nur den alten
+        # Standardtitel ersetzen, einen selbst vergebenen Namen behalten.
+        title = entry.title
+        if title.startswith("Greenworks (") and title.endswith(")"):
+            title = TITLE
+        hass.config_entries.async_update_entry(entry, title=title, minor_version=3)
+        _LOGGER.debug("Greenworks-Einrichtung auf Version 1.3 umgestellt")
     return True
 
 
@@ -128,4 +137,4 @@ async def async_remove_entry(hass: HomeAssistant, entry: GreenworksConfigEntry) 
             ir.async_delete_issue(hass, DOMAIN, issue_id)
 
 
-# Version 0.6.5
+# Version 0.6.6
