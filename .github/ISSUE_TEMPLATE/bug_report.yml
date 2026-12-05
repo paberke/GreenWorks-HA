@@ -52,6 +52,6 @@ body:
       label: Diagnostics / Diagnosedaten
       description: |
         Settings → Devices & services → Greenworks → ⋮ → Download diagnostics, then drag the file here.
-        Passwords, email, serial number, position and SIM number are removed automatically.
+        Password, e-mail, serial number, position, PIN, codes, SIM number and device ID are removed automatically (version 0.6.7 or newer). Please update first.
         Einstellungen → Geräte & Dienste → Greenworks → ⋮ → Diagnose herunterladen, dann die Datei hierher ziehen.
-        Passwort, E-Mail, Seriennummer, Position und SIM-Nummer werden automatisch entfernt.
+        Passwort, E-Mail, Seriennummer, Position, PIN, Codes, SIM-Nummer und Geräte-ID werden automatisch entfernt (ab Version 0.6.7). Bitte vorher aktualisieren.

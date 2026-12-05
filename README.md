@@ -32,7 +32,7 @@ Other Greenworks/Cramer robotic mowers that use the Greenworks app will probably
 
 ## Installation
 
-**Requirement:** Home Assistant **2025.1 or newer**. Automatically tested with 2025.2, 2026.2 and 2026.10. Running live on 2026.11.1 (reading).
+**Requirement:** Home Assistant **2025.1 or newer**. Automatically tested with 2025.2, 2026.2, 2026.10, 2026.11 and 2026.12. Running live on 2026.12.0.
 
 Greenworks is in the official **HACS default store** (since 19 Nov 2026). You no longer need to add a link.
 
@@ -198,7 +198,7 @@ data:
 
 If **PIN protection** is on at the mower, the app asks for the PIN when starting. Home Assistant cannot ask. So you enter the PIN once under **Configure** (4 digits). Without a PIN the integration sends the start command as before.
 
-- The PIN stays in Home Assistant. It is hidden in the downloaded diagnostics.
+- The PIN stays in Home Assistant. It is hidden in logs and diagnostics ([Privacy](#privacy)).
 - **Test phase:** confirmed on a Cramer RM1000 with PIN protection (start after pause and after *parked by user*).
 
 ## Winter pause
@@ -214,6 +214,15 @@ Switch on **Winter pause** (a switch on the mower's device page):
 The switch only changes what Home Assistant shows – **nothing is changed on the mower**. Tip: an automation can switch it on and off by date, e.g. on 1 November and 15 March – [ready-made example](EXAMPLES.md#winter-pause-by-date). Or automatically once the mower is stored, with a reminder to winterise it: [example](EXAMPLES.md#winterising-and-start-of-season).
 
 **Winterising:** Greenworks recommends **fully charging** the battery before winter storage and storing the mower **dry and frost-free** – a roof over the charging station is not enough, frost harms the battery. If possible, bring the charging station and power supply inside too; the wires stay in the ground, protect their ends against moisture. In spring, check the charging contacts for corrosion and set the [time](#clock-after-daylight-saving-time-changes) in the app.
+
+## Privacy
+
+The integration never gives away anything that leads back to you or your garden – not even when something goes wrong:
+
+- **Never** in logs (including the debug log), error messages, notices under Repairs or the diagnostics: e-mail, password, access tokens, PIN, serial number, SIM number, **position**, cloud user and device ID, IP address.
+- The entry is just called **Greenworks**, without your e-mail address (since 0.6.6; older entries are renamed automatically).
+- **Download diagnostics** (for an issue): since **0.6.7** the raw data is cleaned too – it used to contain position, serial number and codes encoded as hex numbers. Mowers are only listed as `mower_1`, `mower_2` … **Please do not post diagnostics files from older versions publicly.**
+- Automated tests check this on every change, including the hex form.
 
 ## Notices under Repairs
 

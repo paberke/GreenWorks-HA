@@ -17,7 +17,7 @@
 
 Die Integration liest deinen Greenworks-Mähroboter über die Greenworks-Cloud aus und zeigt die Werte in Home Assistant an: Status, Batterie, nächster Start, Fehler im Klartext, Messer-Laufzeit, Mähplan und mehr. Auf Wunsch kann sie den Mäher auch starten, pausieren und parken – wie die Knöpfe in der App – und den Mähplan setzen (Testphase). Andere Einstellungen änderst du weiterhin in der Greenworks-App.
 
-**Inhalt:** [Getestete Mäher](#getestete-maher) · [Installation](#installation) · [Was du bekommst](#was-du-bekommst) · [Einstellungen](#einstellungen-konfigurieren) · [Steuerung](#steuerung) · [Winterpause](#winterpause) · [Reparaturen](#hinweise-unter-reparaturen) · [Einschränkungen](#einschrankungen) · [Zeitumstellung](#uhrzeit-nach-der-zeitumstellung) · [Abmelden aus der App](#abmelden-aus-der-app) · [Geplant](#geplant) · [Entfernen](#entfernen)
+**Inhalt:** [Getestete Mäher](#getestete-maher) · [Installation](#installation) · [Was du bekommst](#was-du-bekommst) · [Einstellungen](#einstellungen-konfigurieren) · [Steuerung](#steuerung) · [Winterpause](#winterpause) · [Datenschutz](#datenschutz) · [Reparaturen](#hinweise-unter-reparaturen) · [Einschränkungen](#einschrankungen) · [Zeitumstellung](#uhrzeit-nach-der-zeitumstellung) · [Abmelden aus der App](#abmelden-aus-der-app) · [Geplant](#geplant) · [Entfernen](#entfernen)
 
 **Zum Nachschlagen:** 📋 [Fehlercodes](ERRORS.de.md) · 🛠️ [Beispiele: Automationen und Dashboard](BEISPIELE.md) · 🤖 [KI-Prompts](PROMPTS.de.md)
 
@@ -34,7 +34,7 @@ Andere Greenworks-/Cramer-Mähroboter, die mit der Greenworks-App laufen, funkti
 
 ## Installation
 
-**Voraussetzung:** Home Assistant **2025.1 oder neuer**. Automatisch getestet mit 2025.2, 2026.2 und 2026.10. Läuft live mit 2026.11.1 (Lesen).
+**Voraussetzung:** Home Assistant **2025.1 oder neuer**. Automatisch getestet mit 2025.2, 2026.2, 2026.10, 2026.11 und 2026.12. Läuft live mit 2026.12.0.
 
 Greenworks ist im offiziellen **HACS-Store** (seit 19.11.2026). Du musst keinen Link mehr hinzufügen.
 
@@ -200,7 +200,7 @@ data:
 
 Ist am Mäher der **PIN-Schutz** an, fragt die App beim Starten nach der PIN. Home Assistant kann nicht nachfragen. Darum trägst du die PIN einmal unter **Konfigurieren** ein (4 Ziffern). Ohne PIN schickt die Integration den Start wie bisher.
 
-- Die PIN bleibt in Home Assistant. In der heruntergeladenen Diagnose ist sie ausgeblendet.
+- Die PIN bleibt in Home Assistant. In Protokollen und Diagnose ist sie ausgeblendet ([Datenschutz](#datenschutz)).
 - **Testphase:** am Cramer RM1000 mit PIN-Schutz bestätigt (Starten nach Pause und nach *Vom Benutzer geparkt*).
 
 ## Winterpause
@@ -216,6 +216,15 @@ Schalte **Winterpause** ein (ein Schalter auf der Geräteseite des Mähers):
 Der Schalter ändert nur die Anzeige in Home Assistant – **am Mäher wird nichts verändert**. Tipp: Eine Automation kann ihn nach Datum ein- und ausschalten, z. B. am 1. November und am 15. März – [fertiges Beispiel](BEISPIELE.md#winterpause-nach-datum). Oder automatisch, sobald der Mäher eingelagert ist, mit Erinnerung zum Einwintern: [Beispiel](BEISPIELE.md#einwintern-und-saisonstart).
 
 **Einwintern:** Greenworks empfiehlt, den Akku vor der Winterlagerung **voll zu laden** und den Mäher **trocken und frostfrei** zu lagern – ein Dach über der Ladestation reicht nicht, Frost schadet dem Akku. Ladestation und Netzteil möglichst ebenfalls reinholen; die Drähte bleiben im Boden, ihre Enden vor Feuchtigkeit schützen. Im Frühjahr die Ladekontakte auf Korrosion prüfen und die [Uhrzeit](#uhrzeit-nach-der-zeitumstellung) in der App stellen.
+
+## Datenschutz
+
+Die Integration gibt nichts heraus, was auf dich oder deinen Garten zurückführt – auch nicht im Fehlerfall:
+
+- **Nie** in Protokollen (auch nicht im Debug-Protokoll), Fehlermeldungen, Hinweisen unter Reparaturen oder in der Diagnose: E-Mail, Passwort, Zugangsschlüssel, PIN, Seriennummer, SIM-Nummer, **Position**, Nutzer- und Gerätenummer der Cloud, IP-Adresse.
+- Die Einrichtung heißt nur **Greenworks**, ohne E-Mail-Adresse (seit 0.6.6; ältere Einrichtungen werden automatisch umbenannt).
+- **Diagnose herunterladen** (für ein Issue): Seit **0.6.7** sind auch die Rohdaten bereinigt, in denen Position, Seriennummer und Codes verschlüsselt als Hex-Zahlen standen. Mäher heißen dort nur `mower_1`, `mower_2` … Diagnose-Dateien **älterer Versionen bitte nicht öffentlich posten**.
+- Automatische Tests prüfen das bei jeder Änderung, auch die Hex-Schreibweise.
 
 ## Hinweise unter Reparaturen
 
