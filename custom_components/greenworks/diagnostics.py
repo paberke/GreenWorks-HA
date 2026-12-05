@@ -150,4 +150,4 @@ async def async_get_config_entry_diagnostics(
     }
 
 
-# Version 0.6.7
+# Version 0.6.8

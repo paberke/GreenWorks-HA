@@ -184,6 +184,14 @@ class GreenworksControl:
         client.connect_async(MQTT_HOST, MQTT_PORT, keepalive=60)
         client.loop_start()
 
+    def _label(self, device_id: Any) -> str:
+        """Fuer das Log: laufende Nummer statt Geraetenummer der Cloud."""
+        ids = [str(item) for item in self._device_ids]
+        try:
+            return f"Maeher {ids.index(str(device_id)) + 1}"
+        except ValueError:
+            return "Maeher ?"
+
     def _on_connect(self, client, userdata, flags, reason_code, properties) -> None:
         if reason_code.is_failure:
             _LOGGER.warning("Steuerkanal: Anmeldung abgelehnt (%s)", reason_code)
@@ -209,7 +217,7 @@ class GreenworksControl:
         if not payload:
             return
         device_id = message.topic.partition("/")[2]
-        _LOGGER.debug("Antwort von %s auf %s", device_id, payload[:6])
+        _LOGGER.debug("Antwort von %s auf %s", self._label(device_id), payload[:6])
         if payload.startswith(_QUERY_KEYS):
             # Antwort auf eine Abfrage (Maehplan lesen): komplett weiterreichen
             self._hass.loop.call_soon_threadsafe(
@@ -266,7 +274,7 @@ class GreenworksControl:
         future: asyncio.Future[dict[str, Any]] = self._hass.loop.create_future()
         self._queries[wait_key] = future
         # Nur die Kennung loggen, nie die ganze Nutzlast (koennte die PIN enthalten)
-        _LOGGER.debug("Abfrage an %s: %s", device_id, key)
+        _LOGGER.debug("Abfrage an %s: %s", self._label(device_id), key)
         try:
             await self._hass.async_add_executor_job(
                 self._mqtt.publish,
@@ -296,7 +304,7 @@ class GreenworksControl:
         self._waiting[key] = future
         topic = f"{TOPIC_COMMAND}/{device_id}"
         # Nur die Kennung loggen, nie die ganze Nutzlast (Start enthaelt die PIN)
-        _LOGGER.debug("Sende Befehl an %s: %s", device_id, key[1])
+        _LOGGER.debug("Sende Befehl an %s: %s", self._label(device_id), key[1])
         try:
             await self._hass.async_add_executor_job(
                 self._mqtt.publish, topic, bytes.fromhex(payload), 1
@@ -352,4 +360,4 @@ def _stop(client: Any) -> None:
     client.loop_stop()
 
 
-# Version 0.6.7
+# Version 0.6.8

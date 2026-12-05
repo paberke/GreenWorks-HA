@@ -180,17 +180,18 @@ class GreenworksCoordinator(DataUpdateCoordinator[dict[int, GreenworksMower]]):
 
     def _track_online(self, mowers: dict[int, GreenworksMower], now: datetime) -> None:
         """Merken, seit wann ein Maeher offline ist; einmalig ins Protokoll schreiben."""
-        for dev_id, mower in mowers.items():
+        # Im Log weder Name noch Geraetenummer, nur die laufende Nummer
+        for number, (dev_id, mower) in enumerate(mowers.items(), 1):
             counter = self._counter(dev_id)
             mower.winter_pause = bool(counter.get("winter_pause", False))
             if mower.online is False:
                 if not counter.get("offline_since"):
                     counter["offline_since"] = now.isoformat()
-                    _LOGGER.info("Maeher %s ist offline", mower.name)
+                    _LOGGER.info("Maeher %s ist offline", number)
                 mower.offline_since = dt_util.parse_datetime(counter["offline_since"])
             else:
                 if counter.pop("offline_since", None):
-                    _LOGGER.info("Maeher %s ist wieder online", mower.name)
+                    _LOGGER.info("Maeher %s ist wieder online", number)
                 mower.offline_since = None
 
     # --- Hinweise unter "Reparaturen" ------------------------------------------
@@ -272,4 +273,4 @@ class GreenworksCoordinator(DataUpdateCoordinator[dict[int, GreenworksMower]]):
         return mowers
 
 
-# Version 0.6.7
+# Version 0.6.8
