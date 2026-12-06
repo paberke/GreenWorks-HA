@@ -296,6 +296,8 @@ Was wir als Nächstes angehen wollen. **Ob und wann das klappt, ist noch nicht s
 
 Ideen und Wünsche gern als [Issue](https://github.com/paberke/GreenWorks-HA/issues/new/choose).
 
+**Weitere Sprachen:** Die Integration gibt es auf Deutsch und Englisch (sonst zeigt Home Assistant Englisch). Du möchtest sie in deiner Sprache? Gib uns per [Issue](https://github.com/paberke/GreenWorks-HA/issues/new/choose) Bescheid – am besten, wenn du die Übersetzung gegenlesen kannst.
+
 ## Entfernen
 
 1. Einstellungen → Geräte & Dienste → Greenworks → **⋮** → **Löschen**
