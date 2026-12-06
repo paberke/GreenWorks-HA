@@ -6,9 +6,11 @@ import logging
 
 from homeassistant.const import CONF_EMAIL, CONF_PASSWORD, Platform
 from homeassistant.core import HomeAssistant, callback
+from homeassistant.helpers import config_validation as cv, device_registry as dr
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.helpers.typing import ConfigType
 
 from .api import GreenworksClient
 from .const import (
@@ -29,6 +31,8 @@ from .coordinator import (
 
 _LOGGER = logging.getLogger(__name__)
 
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
+
 PLATFORMS: list[Platform] = [
     Platform.BINARY_SENSOR,
     Platform.BUTTON,
@@ -40,6 +44,14 @@ PLATFORMS: list[Platform] = [
     Platform.SENSOR,
     Platform.SWITCH,
 ]
+
+
+async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
+    """Aktionen einmal beim Start anmelden (unabhaengig von der Einrichtung)."""
+    from .lawn_mower import async_setup_services  # noqa: PLC0415
+
+    async_setup_services(hass)
+    return True
 
 
 async def async_migrate_entry(hass: HomeAssistant, entry: GreenworksConfigEntry) -> bool:
@@ -114,7 +126,43 @@ async def async_setup_entry(hass: HomeAssistant, entry: GreenworksConfigEntry) -
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     entry.async_on_unload(entry.add_update_listener(_async_options_updated))
+    entry.async_on_unload(
+        coordinator.async_add_listener(_new_mower_watcher(hass, entry, coordinator))
+    )
     return True
+
+
+def _new_mower_watcher(
+    hass: HomeAssistant, entry: GreenworksConfigEntry, coordinator: GreenworksCoordinator
+):
+    """Neuer Maeher im Konto: Einrichtung einmal neu laden, damit er dazukommt.
+
+    So bekommt er alle Entitaeten, seine Gruppen-Einstellungen und den
+    Steuerkanal - ohne dass man selbst etwas tun muss.
+    """
+    known = set(coordinator.data or {})
+
+    @callback
+    def _check() -> None:
+        if not coordinator.last_update_success or not coordinator.data:
+            return
+        if set(coordinator.data) - known:
+            known.update(coordinator.data)
+            _LOGGER.info("Neuer Maeher im Konto gefunden, Greenworks wird neu geladen")
+            hass.config_entries.async_schedule_reload(entry.entry_id)
+
+    return _check
+
+
+async def async_remove_config_entry_device(
+    hass: HomeAssistant, entry: GreenworksConfigEntry, device: dr.DeviceEntry
+) -> bool:
+    """Geraet von Hand loeschen: nur Maeher, die nicht mehr im Konto sind."""
+    current = {str(device_id) for device_id in (entry.runtime_data.data or {})}
+    return not any(
+        domain == DOMAIN and identifier in current
+        for domain, identifier in device.identifiers
+    )
 
 
 async def _async_options_updated(hass: HomeAssistant, entry: GreenworksConfigEntry) -> None:
@@ -137,4 +185,4 @@ async def async_remove_entry(hass: HomeAssistant, entry: GreenworksConfigEntry) 
             ir.async_delete_issue(hass, DOMAIN, issue_id)
 
 
-# Version 0.6.8
+# Version 0.6.9

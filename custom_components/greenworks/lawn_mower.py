@@ -10,13 +10,19 @@ from typing import Any
 import voluptuous as vol
 
 from homeassistant.components.lawn_mower import (
+    DOMAIN as LAWN_MOWER_DOMAIN,
     LawnMowerActivity,
     LawnMowerEntity,
     LawnMowerEntityFeature,
 )
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import config_validation as cv, entity_platform
+
+try:  # ab Home Assistant 2025.x
+    from homeassistant.helpers.service import async_register_platform_entity_service
+except ImportError:  # pragma: no cover - aeltere Versionen (CI: HA 2025.2)
+    async_register_platform_entity_service = None  # type: ignore[assignment]
 from homeassistant.util import dt as dt_util
 
 from .button import can_park_timed
@@ -79,18 +85,9 @@ PARALLEL_UPDATES = 0
 _LOGGER = logging.getLogger(__name__)
 
 
-async def async_setup_entry(
-    hass: HomeAssistant,
-    entry: GreenworksConfigEntry,
-    async_add_entities: AddConfigEntryEntitiesCallback,
-) -> None:
-    coordinator = entry.runtime_data
-    async_add_entities(
-        GreenworksLawnMower(coordinator, device_id) for device_id in coordinator.data
-    )
-    platform = entity_platform.async_get_current_platform()
-    # Eigene Zeiten (nur bei "Lesen und steuern" wirksam)
-    platform.async_register_entity_service(
+# Eigene Aktionen (nur bei "Lesen und steuern" wirksam)
+_SERVICES: tuple[tuple[str, dict, str], ...] = (
+    (
         SERVICE_PARK,
         {
             vol.Optional(ATTR_HOURS): vol.All(
@@ -98,8 +95,8 @@ async def async_setup_entry(
             )
         },
         "async_park",
-    )
-    platform.async_register_entity_service(
+    ),
+    (
         SERVICE_MOW_CONTINUOUSLY,
         {
             vol.Required(ATTR_DAYS): vol.All(
@@ -107,8 +104,8 @@ async def async_setup_entry(
             )
         },
         "async_mow_continuously",
-    )
-    platform.async_register_entity_service(
+    ),
+    (
         SERVICE_SET_SCHEDULE,
         {
             vol.Required(ATTR_WEEKDAYS): vol.All(
@@ -121,7 +118,44 @@ async def async_setup_entry(
             },
         },
         "async_set_schedule",
+    ),
+)
+
+
+@callback
+def async_setup_services(hass: HomeAssistant) -> None:
+    """Aktionen beim Start der Integration anmelden (nicht erst mit der Plattform).
+
+    So kennt Home Assistant greenworks.park & Co. auch dann, wenn die
+    Einrichtung gerade nicht laeuft, und meldet einen klaren Fehler.
+    """
+    if async_register_platform_entity_service is None:  # pragma: no cover
+        return
+    for name, schema, method in _SERVICES:
+        async_register_platform_entity_service(
+            hass,
+            DOMAIN,
+            name,
+            entity_domain=LAWN_MOWER_DOMAIN,
+            schema=schema,
+            func=method,
+        )
+
+
+async def async_setup_entry(
+    hass: HomeAssistant,
+    entry: GreenworksConfigEntry,
+    async_add_entities: AddConfigEntryEntitiesCallback,
+) -> None:
+    coordinator = entry.runtime_data
+    async_add_entities(
+        GreenworksLawnMower(coordinator, device_id) for device_id in coordinator.data
     )
+    if async_register_platform_entity_service is None:  # pragma: no cover
+        # Aeltere Home Assistant-Versionen: Aktionen wie bisher mit der Plattform anmelden
+        platform = entity_platform.async_get_current_platform()
+        for name, schema, method in _SERVICES:
+            platform.async_register_entity_service(name, schema, method)
 
 
 def _schedule_error(key: str) -> HomeAssistantError:
@@ -301,4 +335,4 @@ class GreenworksLawnMower(GreenworksEntity, LawnMowerEntity):
         }
 
 
-# Version 0.6.8
+# Version 0.6.9

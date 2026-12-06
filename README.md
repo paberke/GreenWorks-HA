@@ -17,7 +17,7 @@
 
 The integration reads your Greenworks robotic mower via the Greenworks cloud and shows the values in Home Assistant: status, battery, next start, errors in plain text, blade runtime, mowing schedule and more. If you want, it can also start, pause and park the mower – like the buttons in the app – and set the mowing schedule (test phase). Other settings are still changed in the Greenworks app.
 
-**Contents:** [Tested mowers](#tested-mowers) · [Installation](#installation) · [What you get](#what-you-get) · [Settings](#settings-configure) · [Control](#control) · [Winter pause](#winter-pause) · [Repairs](#notices-under-repairs) · [Limitations](#limitations) · [Clock change](#clock-after-daylight-saving-time-changes) · [App logout](#you-will-often-be-logged-out-of-the-greenworks-app) · [Planned](#planned) · [Removal](#removal)
+**Contents:** [Tested mowers](#tested-mowers) · [Installation](#installation) · [What you get](#what-you-get) · [Settings](#settings-configure) · [Control](#control) · [Winter pause](#winter-pause) · [Repairs](#notices-under-repairs) · [Updates](#how-data-is-updated) · [Troubleshooting](#troubleshooting) · [Limitations](#limitations) · [Clock change](#clock-after-daylight-saving-time-changes) · [App logout](#you-will-often-be-logged-out-of-the-greenworks-app) · [Planned](#planned) · [Removal](#removal)
 
 **More:** 📋 [Error codes](ERRORS.md) · 🛠️ [Examples: automations and dashboard](EXAMPLES.md) · 🤖 [AI prompts](PROMPTS.md)
 
@@ -234,6 +234,27 @@ Under Settings → System → **Repairs** a notice appears when
 Both notices disappear by themselves as soon as everything works again. If the password is no longer accepted, Home Assistant asks for it again as usual (*Re-authenticate*).
 
 **Dashboard:** [example dashboard card](EXAMPLES.md#dashboard-card)
+
+## How data is updated
+
+- **Polling the cloud:** every **60 seconds** (adjustable 30–600 s under [Configure](#settings-configure)). The mower sends its state to the Greenworks cloud, Home Assistant reads it from there.
+- **Short cloud outages** are bridged: the last values stay for up to 5 minutes, after that the entities become *unavailable*.
+- **Schedule, statistics, error history and settings** are as current as the app last requested them (see [Limitations](#limitations)).
+- **After a command** (only with [control](#control)) state and buttons show the new state within about a minute.
+- **New mower in the account:** detected on the next poll and added automatically.
+
+## Troubleshooting
+
+| What you see | What you can do |
+|---|---|
+| All entities *unavailable*, notice *mower offline* | Check the mower in the app: does it have power and mobile signal? During the [winter pause](#winter-pause) this is normal. |
+| Notice *Greenworks cloud not reachable* | Usually an outage at Greenworks. Clears on its own. If the app does not work either, you can only wait. |
+| Home Assistant asks for the password (*Reauthenticate*) | The password was changed in the app. Enter the new one, don't delete anything. |
+| You keep getting logged out of the app | Normal with one account – see [App logout](#you-will-often-be-logged-out-of-the-greenworks-app). |
+| Start is rejected | PIN protection on the mower? Then enter the [PIN](#pin) under Configure. |
+| Schedule shifted by one hour | Set the [clock after the time change](#clock-after-daylight-saving-time-changes). |
+| Mower sold, device still listed | Settings → Devices & services → Greenworks → open the device → **⋮** → **Delete**. Only works for mowers no longer in the account. |
+| Something else | Open an [issue](https://github.com/paberke/GreenWorks-HA/issues/new/choose) with the [diagnostics](#privacy). The debug log helps (Greenworks → **⋮** → *Enable debug logging*); turn it off again afterwards. |
 
 ## Limitations
 

@@ -1,0 +1,86 @@
+# Selbstpruefung nach der Qualitaetsstufe von Home Assistant
+# Self-assessment against the Home Assistant integration quality scale
+# https://contributors.home-assistant.io/core/quality-scale/
+#
+# Die Stufen gelten offiziell nur fuer Integrationen im Home-Assistant-Kern.
+# Diese Datei zeigt, wie Greenworks dazu steht. Stand: Version 0.6.9.
+# The tiers officially apply to core integrations only. This file shows where
+# Greenworks stands. As of version 0.6.9.
+#
+# done = erfuellt / met, exempt = entfaellt / not applicable, todo = offen / open
+rules:
+  # --- Bronze ------------------------------------------------------------------
+  action-setup: done
+  appropriate-polling: done          # 60 s, einstellbar 30-600 s
+  brands: done                       # home-assistant/brands + brand/icon.png
+  common-modules: done               # coordinator.py, entity.py
+  config-flow: done
+  config-flow-test-coverage: done
+  dependency-transparency: done      # nur paho-mqtt (PyPI); Cloud-Client in api.py
+  docs-actions: done                 # README: Steuerung, Maehplan setzen
+  docs-conditions:
+    status: exempt
+    comment: Keine eigenen Bedingungen / no custom conditions.
+  docs-high-level-description: done
+  docs-installation-instructions: done
+  docs-removal-instructions: done
+  docs-triggers:
+    status: exempt
+    comment: Keine eigenen Ausloeser / no custom triggers.
+  entity-event-setup: done
+  entity-unique-id: done
+  has-entity-name: done
+  runtime-data: done
+  test-before-configure: done
+  test-before-setup: done
+  unique-config-entry: done
+
+  # --- Silver ------------------------------------------------------------------
+  action-exceptions: done
+  config-entry-unloading: done
+  docs-configuration-parameters: done
+  docs-installation-parameters: done
+  entity-unavailable: done
+  integration-owner: done
+  log-when-unavailable: done
+  parallel-updates: done
+  reauthentication-flow: done
+  test-coverage: done                # jede Datei >= 95 % / every module >= 95 %
+
+  # --- Gold --------------------------------------------------------------------
+  devices: done
+  diagnostics: done                  # ohne persoenliche Daten, auch nicht in Hex
+  discovery:
+    status: exempt
+    comment: Nur ueber die Greenworks-Cloud erreichbar / cloud only, nothing to discover.
+  discovery-update-info:
+    status: exempt
+    comment: Keine Erkennung im Netzwerk / no network discovery.
+  docs-data-update: done
+  docs-examples: done                # EXAMPLES.md / BEISPIELE.md
+  docs-known-limitations: done
+  docs-supported-devices: done
+  docs-supported-functions: done
+  docs-troubleshooting: done
+  docs-use-cases: done
+  dynamic-devices: done              # neuer Maeher: Einrichtung laedt einmal selbst neu
+  entity-category: done
+  entity-device-class: done
+  entity-disabled-by-default: done
+  entity-translations: done
+  exception-translations: done
+  icon-translations: done
+  reconfiguration-flow:
+    status: todo
+    comment: Kontowechsel, kommt nach einem Test mit einem zweiten Konto.
+  repair-issues: done
+  stale-devices: done                # Maeher, die nicht mehr im Konto sind, loeschbar
+
+  # --- Platinum ----------------------------------------------------------------
+  async-dependency:
+    status: todo
+    comment: Steuerkanal nutzt paho-mqtt (nicht asyncio). Lesen ist asynchron.
+  inject-websession: done            # Cloud-Abruf mit der aiohttp-Sitzung von HA
+  strict-typing:
+    status: todo
+    comment: Noch nicht mit mypy --strict geprueft.

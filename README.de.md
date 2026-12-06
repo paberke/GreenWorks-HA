@@ -17,7 +17,7 @@
 
 Die Integration liest deinen Greenworks-Mähroboter über die Greenworks-Cloud aus und zeigt die Werte in Home Assistant an: Status, Batterie, nächster Start, Fehler im Klartext, Messer-Laufzeit, Mähplan und mehr. Auf Wunsch kann sie den Mäher auch starten, pausieren und parken – wie die Knöpfe in der App – und den Mähplan setzen (Testphase). Andere Einstellungen änderst du weiterhin in der Greenworks-App.
 
-**Inhalt:** [Getestete Mäher](#getestete-maher) · [Installation](#installation) · [Was du bekommst](#was-du-bekommst) · [Einstellungen](#einstellungen-konfigurieren) · [Steuerung](#steuerung) · [Winterpause](#winterpause) · [Datenschutz](#datenschutz) · [Reparaturen](#hinweise-unter-reparaturen) · [Einschränkungen](#einschrankungen) · [Zeitumstellung](#uhrzeit-nach-der-zeitumstellung) · [Abmelden aus der App](#abmelden-aus-der-app) · [Geplant](#geplant) · [Entfernen](#entfernen)
+**Inhalt:** [Getestete Mäher](#getestete-maher) · [Installation](#installation) · [Was du bekommst](#was-du-bekommst) · [Einstellungen](#einstellungen-konfigurieren) · [Steuerung](#steuerung) · [Winterpause](#winterpause) · [Datenschutz](#datenschutz) · [Reparaturen](#hinweise-unter-reparaturen) · [Aktualisierung](#so-werden-die-daten-aktualisiert) · [Fehlersuche](#fehlersuche) · [Einschränkungen](#einschrankungen) · [Zeitumstellung](#uhrzeit-nach-der-zeitumstellung) · [Abmelden aus der App](#abmelden-aus-der-app) · [Geplant](#geplant) · [Entfernen](#entfernen)
 
 **Zum Nachschlagen:** 📋 [Fehlercodes](ERRORS.de.md) · 🛠️ [Beispiele: Automationen und Dashboard](BEISPIELE.md) · 🤖 [KI-Prompts](PROMPTS.de.md)
 
@@ -236,6 +236,27 @@ Unter Einstellungen → System → **Reparaturen** erscheint ein Hinweis, wenn
 Beide Hinweise verschwinden von selbst, sobald wieder alles läuft. Wird das Passwort nicht mehr angenommen, fragt Home Assistant wie gewohnt danach (*Neu authentifizieren*).
 
 **Dashboard:** [Beispiel für eine Dashboard-Karte](BEISPIELE.md#dashboard-karte)
+
+## So werden die Daten aktualisiert
+
+- **Abruf aus der Cloud:** alle **60 Sekunden** (einstellbar 30–600 s unter [Konfigurieren](#einstellungen-konfigurieren)). Der Mäher schickt seinen Stand an die Greenworks-Cloud, Home Assistant liest ihn dort ab.
+- **Kurze Aussetzer der Cloud** werden überbrückt: Die letzten Werte bleiben bis zu 5 Minuten stehen, danach werden die Entitäten *nicht verfügbar*.
+- **Mähplan, Statistik, Fehlerverlauf und Einstellungen** sind so aktuell, wie die App sie zuletzt abgefragt hat (siehe [Einschränkungen](#einschrankungen)).
+- **Nach einem Befehl** (nur bei [Steuerung](#steuerung)) zeigen Status und Tasten den neuen Stand nach spätestens etwa einer Minute.
+- **Neuer Mäher im Konto:** wird beim nächsten Abruf erkannt und kommt von selbst dazu.
+
+## Fehlersuche
+
+| Was du siehst | Was du tun kannst |
+|---|---|
+| Alle Entitäten *nicht verfügbar*, Hinweis *Mäher offline* | Mäher in der App prüfen: Hat er Strom und Mobilfunk? Im Winter in der [Winterpause](#winterpause) ist das normal. |
+| Hinweis *Greenworks-Cloud nicht erreichbar* | Meist ein Ausfall bei Greenworks. Geht von selbst weg. Läuft auch die App nicht, hilft nur warten. |
+| Home Assistant fragt nach dem Passwort (*Neu authentifizieren*) | Passwort wurde in der App geändert. Neues Passwort eingeben, nichts löschen. |
+| Du wirst in der App ständig abgemeldet | Normal bei einem Konto – siehe [Abmelden aus der App](#abmelden-aus-der-app). |
+| Starten wird abgelehnt | PIN-Schutz am Mäher an? Dann [PIN](#pin) unter Konfigurieren eintragen. |
+| Mähplan eine Stunde verschoben | [Uhrzeit nach der Zeitumstellung](#uhrzeit-nach-der-zeitumstellung) stellen. |
+| Mäher verkauft, Gerät steht noch da | Einstellungen → Geräte & Dienste → Greenworks → Gerät öffnen → **⋮** → **Löschen**. Geht nur bei Mähern, die nicht mehr im Konto sind. |
+| Etwas anderes | [Issue](https://github.com/paberke/GreenWorks-HA/issues/new/choose) mit der [Diagnose](#datenschutz) anlegen. Zur Suche hilft das Debug-Protokoll (Greenworks → **⋮** → *Debug-Protokollierung aktivieren*); danach wieder ausschalten. |
 
 <a id="einschrankungen"></a>
 

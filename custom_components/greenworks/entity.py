@@ -7,7 +7,7 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 try:  # ab Home Assistant 2025.3
     from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
-except ImportError:  # aeltere Versionen
+except ImportError:  # pragma: no cover - aeltere Versionen (CI: HA 2025.2)
     from homeassistant.helpers.entity_platform import (  # type: ignore[assignment]
         AddEntitiesCallback as AddConfigEntryEntitiesCallback,
     )
@@ -64,4 +64,4 @@ class GreenworksEntity(CoordinatorEntity[GreenworksCoordinator]):
         return super().available and self.mower is not None
 
 
-# Version 0.6.8
+# Version 0.6.9

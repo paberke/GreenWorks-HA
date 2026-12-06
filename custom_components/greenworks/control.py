@@ -360,4 +360,4 @@ def _stop(client: Any) -> None:
     client.loop_stop()
 
 
-# Version 0.6.8
+# Version 0.6.9
