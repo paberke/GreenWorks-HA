@@ -5,8 +5,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for your idea! Please note: the integration is read-only and will not control the mower.
-        Danke für deine Idee! Bitte beachten: Die Integration liest nur aus und wird den Mäher nicht steuern.
+        Thanks for your idea! Please never post your e-mail, PIN, serial number or position – issues are public.
+        Danke für deine Idee! Bitte nie E-Mail, PIN, Seriennummer oder Position posten – Issues sind öffentlich.
   - type: input
     id: model
     attributes:

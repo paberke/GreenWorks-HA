@@ -7,6 +7,9 @@ body:
       value: |
         Thanks for reporting! Please fill in the fields below. English or German is fine.
         Danke für die Meldung! Bitte die Felder ausfüllen – Deutsch oder Englisch ist beides in Ordnung.
+
+        **Privacy:** issues are public. Never post your e-mail, password, PIN, serial number, SIM number or position. The device page shows the serial number – cover it in screenshots.
+        **Datenschutz:** Issues sind öffentlich. Bitte nie E-Mail, Passwort, PIN, Seriennummer, SIM-Nummer oder Position posten. Die Geräteseite zeigt die Seriennummer – in Screenshots bitte abdecken.
   - type: input
     id: model
     attributes:
@@ -30,7 +33,7 @@ body:
     attributes:
       label: Versions / Versionen
       description: Integration version and Home Assistant version / Version der Integration und von Home Assistant
-      placeholder: "e.g. 0.3.0, Home Assistant 2026.10.2"
+      placeholder: "e.g. 0.6.10, Home Assistant 2026.12.3"
     validations:
       required: true
   - type: textarea
@@ -52,6 +55,6 @@ body:
       label: Diagnostics / Diagnosedaten
       description: |
         Settings → Devices & services → Greenworks → ⋮ → Download diagnostics, then drag the file here.
-        Password, e-mail, serial number, position, PIN, codes, SIM number and device ID are removed automatically (version 0.6.7 or newer). Please update first.
+        Password, e-mail, serial number, position, PIN, codes, SIM number and device ID are removed automatically (version 0.6.10 or newer). Please update first.
         Einstellungen → Geräte & Dienste → Greenworks → ⋮ → Diagnose herunterladen, dann die Datei hierher ziehen.
-        Passwort, E-Mail, Seriennummer, Position, PIN, Codes, SIM-Nummer und Geräte-ID werden automatisch entfernt (ab Version 0.6.7). Bitte vorher aktualisieren.
+        Passwort, E-Mail, Seriennummer, Position, PIN, Codes, SIM-Nummer und Geräte-ID werden automatisch entfernt (ab Version 0.6.10). Bitte vorher aktualisieren.

@@ -190,7 +190,7 @@ async def test_offline_problem_and_winter_pause(hass, aioclient_mock):
 async def test_offline_repair_issue(hass, aioclient_mock):
     entry = await _setup(hass, aioclient_mock, online=False)
     issues = ir.async_get(hass)
-    issue_id = f"mower_offline_{DID}"
+    issue_id = "mower_offline_1"
     assert issues.async_get_issue(DOMAIN, issue_id) is None      # gerade erst offline
     # So tun, als waere er seit 2 Stunden offline
     coordinator = entry.runtime_data
@@ -217,7 +217,7 @@ async def test_offline_repair_switched_off(hass, aioclient_mock):
     entry.runtime_data._counters[str(DID)]["offline_since"] = (
         dt_util.utcnow() - timedelta(hours=50)).isoformat()
     await _refresh(hass, entry)
-    assert ir.async_get(hass).async_get_issue(DOMAIN, f"mower_offline_{DID}") is None
+    assert ir.async_get(hass).async_get_issue(DOMAIN, "mower_offline_1") is None
 
 
 async def test_cloud_repair_issue(hass, aioclient_mock):
@@ -311,10 +311,10 @@ async def test_remove_entry_cleans_issues(hass, aioclient_mock):
     entry.runtime_data._counters[str(DID)]["offline_since"] = (
         dt_util.utcnow() - timedelta(hours=2)).isoformat()
     await _refresh(hass, entry)
-    assert ir.async_get(hass).async_get_issue(DOMAIN, f"mower_offline_{DID}") is not None
+    assert ir.async_get(hass).async_get_issue(DOMAIN, "mower_offline_1") is not None
     await hass.config_entries.async_remove(entry.entry_id)
     await hass.async_block_till_done()
-    assert ir.async_get(hass).async_get_issue(DOMAIN, f"mower_offline_{DID}") is None
+    assert ir.async_get(hass).async_get_issue(DOMAIN, "mower_offline_1") is None
 
 
 async def test_software_reported_time(hass, aioclient_mock):

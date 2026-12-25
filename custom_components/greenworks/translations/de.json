@@ -597,8 +597,12 @@
   },
   "issues": {
     "mower_offline": {
-      "title": "{name} ist offline",
-      "description": "Der Mäher {name} ist seit mehr als {hours} Stunde(n) offline. Bitte den Mäher prüfen (eingeschaltet? festgefahren? Mobilfunkempfang?). Der Hinweis verschwindet von selbst, sobald der Mäher wieder online ist. Im Winter „Winterpause“ einschalten, dann erscheint dieser Hinweis nicht."
+      "title": "Mäher ist offline",
+      "description": "Der Mäher ist seit mehr als {hours} Stunde(n) offline. Bitte den Mäher prüfen (eingeschaltet? festgefahren? Mobilfunkempfang?). Der Hinweis verschwindet von selbst, sobald der Mäher wieder online ist. Im Winter „Winterpause“ einschalten, dann erscheint dieser Hinweis nicht."
+    },
+    "mower_offline_number": {
+      "title": "Mäher {number} ist offline",
+      "description": "Mäher {number} ist seit mehr als {hours} Stunde(n) offline. Bitte den Mäher prüfen (eingeschaltet? festgefahren? Mobilfunkempfang?). Der Hinweis verschwindet von selbst, sobald der Mäher wieder online ist. Im Winter „Winterpause“ einschalten, dann erscheint dieser Hinweis nicht."
     },
     "cloud_unreachable": {
       "title": "Greenworks-Cloud nicht erreichbar",

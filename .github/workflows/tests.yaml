@@ -34,6 +34,11 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - name: Abhaengigkeiten installieren
-        run: pip install "pytest-homeassistant-custom-component==${{ matrix.phcc }}"
+        # Zweiter Schritt: Pakete auf die Versionen zuruecksetzen, die Home Assistant
+        # selbst vorgibt (sonst holt pip zu neue, z. B. habluetooth)
+        run: |
+          pip install "pytest-homeassistant-custom-component==${{ matrix.phcc }}"
+          pip install habluetooth "pytest-homeassistant-custom-component==${{ matrix.phcc }}" \
+            -c "$(python -c 'import importlib.util as u; print(u.find_spec("homeassistant").submodule_search_locations[0])')/package_constraints.txt"
       - name: Tests ausfuehren
         run: python -m pytest -q
