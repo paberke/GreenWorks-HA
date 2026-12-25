@@ -108,8 +108,11 @@ class GreenworksConfigFlow(ConfigFlow, domain=DOMAIN):
         except GreenworksError:
             errors["base"] = "cannot_connect"
             return errors, None, 0
-        except Exception:  # noqa: BLE001
-            _LOGGER.exception("Unerwarteter Fehler bei der Einrichtung")
+        except Exception as err:  # noqa: BLE001
+            # Nur die Art des Fehlers: sein Text kann persoenliche Daten enthalten
+            _LOGGER.error(
+                "Unerwarteter Fehler bei der Einrichtung: %s", type(err).__name__
+            )
             errors["base"] = "unknown"
             return errors, None, 0
         if not devices:
@@ -283,4 +286,4 @@ class GreenworksOptionsFlow(OptionsFlow):
         )
 
 
-# Version 0.6.9
+# Version 0.6.10

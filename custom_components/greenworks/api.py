@@ -164,9 +164,11 @@ def _to_iso(value: Any) -> datetime | None:
     if not isinstance(value, str) or not value:
         return None
     try:
-        return datetime.fromisoformat(value.replace("Z", "+00:00"))
+        result = datetime.fromisoformat(value.replace("Z", "+00:00"))
     except ValueError:
         return None
+    # Ohne Angabe ist es UTC, wie alle Zeiten der Cloud
+    return result if result.tzinfo else result.replace(tzinfo=timezone.utc)
 
 
 WEEKDAYS = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
@@ -579,7 +581,7 @@ class GreenworksClient:
                 data = await resp.json(content_type=None)
                 status = resp.status
         except (aiohttp.ClientError, asyncio.TimeoutError, ValueError) as err:
-            raise GreenworksError(f"Login nicht moeglich: {_err_name(err)}") from err
+            raise GreenworksError(f"Login nicht moeglich: {_err_name(err)}") from None
 
         if status != 200:
             code = _error_code(data)
@@ -657,7 +659,7 @@ class GreenworksClient:
         except (aiohttp.ClientError, asyncio.TimeoutError) as err:
             raise GreenworksError(
                 f"Anfrage {_safe_path(path)} fehlgeschlagen: {_err_name(err)}"
-            ) from err
+            ) from None
         if status == 200 and data is None:
             raise GreenworksError(f"Anfrage {_safe_path(path)}: Antwort ist kein JSON")
 
@@ -698,13 +700,20 @@ class GreenworksClient:
                 _LOGGER.debug("Eigenschaften fuer Maeher %s nicht abrufbar: %s", number, err)
                 properties = {}
             datapoints = await self._async_get(f"product/{pid}/v_device/{did}")
-            mower = build_mower(
-                device,
-                properties if isinstance(properties, dict) else {},
-                datapoints if isinstance(datapoints, dict) else {},
-            )
+            try:
+                mower = build_mower(
+                    device,
+                    properties if isinstance(properties, dict) else {},
+                    datapoints if isinstance(datapoints, dict) else {},
+                )
+            except (AttributeError, KeyError, TypeError, ValueError) as err:
+                # Nur die Art des Fehlers nennen und die Ursache abschneiden: ihr
+                # Text kann Werte aus der Cloud enthalten (z. B. die Geraetenummer)
+                raise GreenworksError(
+                    f"Daten von Maeher {number} nicht lesbar: {_err_name(err)}"
+                ) from None
             result[mower.device_id] = mower
         return result
 
 
-# Version 0.6.9
+# Version 0.6.10

@@ -139,8 +139,10 @@ class GreenworksControl:
         self._device_ids = device_ids
         self._mqtt: Any = None
         self.connected = False
-        # Wartende Befehle: (device_id, Erkennung) -> Future
-        self._waiting: dict[tuple[str, str], asyncio.Future[bool]] = {}
+        # Wartende Befehle: (device_id, Erkennung) -> (Nutzlast, Future)
+        self._waiting: dict[tuple[str, str], tuple[str, asyncio.Future[bool]]] = {}
+        # Verschiedene Befehle gleicher Art (z. B. zweimal Parken) nacheinander senden
+        self._send_locks: dict[tuple[str, str], asyncio.Lock] = {}
         # Wartende Abfragen (z. B. Maehplan lesen): (device_id, Erkennung) -> Antwort
         self._queries: dict[tuple[str, str], asyncio.Future[dict[str, Any]]] = {}
 
@@ -212,8 +214,10 @@ class GreenworksControl:
         reply = parse_reply(bytes(message.payload))
         if reply is None:
             return
-        request = reply.get("request") or {}
-        payload = str(request.get("request_payload", "")).lower()
+        request, response = reply.get("request"), reply.get("response")
+        if not isinstance(request, dict):
+            return  # unbrauchbare Antwort: ignorieren, der Steuerkanal laeuft weiter
+        payload = str(request.get("request_payload") or "").lower()
         if not payload:
             return
         device_id = message.topic.partition("/")[2]
@@ -225,13 +229,12 @@ class GreenworksControl:
             )
             return
         if payload.startswith(_CONTINUOUS_QUERY_KEY):
-            response = reply.get("response") or {}
-            if "time_minute" in response:
+            if isinstance(response, dict) and "time_minute" in response:
                 self._hass.loop.call_soon_threadsafe(
                     self._continuous_reply, device_id, response
                 )
             return
-        ok = json.dumps(reply.get("response")).replace(" ", "").find('"return_code":0') >= 0
+        ok = json.dumps(response).replace(" ", "").find('"return_code":0') >= 0
         self._hass.loop.call_soon_threadsafe(self._resolve, device_id, payload, ok)
 
     @callback
@@ -252,7 +255,7 @@ class GreenworksControl:
 
     @callback
     def _resolve(self, device_id: str, payload: str, ok: bool) -> None:
-        for (dev, key), future in list(self._waiting.items()):
+        for (dev, key), (_, future) in list(self._waiting.items()):
             if dev == device_id and payload.startswith(key) and not future.done():
                 future.set_result(ok)
 
@@ -300,8 +303,41 @@ class GreenworksControl:
                 translation_domain=DOMAIN, translation_key="control_not_connected"
             )
         key = (str(device_id), _reply_key(payload))
+        running = self._waiting.get(key)
+        if running is not None and running[0] == payload:
+            # Derselbe Befehl laeuft schon (z. B. doppelt getippt): nicht noch
+            # einmal senden, sondern auf dieselbe Bestaetigung warten
+            await self._async_confirm(running[1], timeout)
+            return
+        async with self._send_locks.setdefault(key, asyncio.Lock()):
+            await self._async_send(device_id, payload, key, timeout)
+
+    async def _async_confirm(
+        self, future: asyncio.Future[bool], timeout: float | None
+    ) -> None:
+        """Auf die Bestaetigung warten; Ablehnung oder keine Antwort sind Fehler."""
+        try:
+            async with asyncio.timeout(timeout or CONFIRM_TIMEOUT):
+                # shield: ein Zeitablauf hier darf andere Wartende nicht abbrechen
+                ok = await asyncio.shield(future)
+        except TimeoutError as err:
+            raise HomeAssistantError(
+                translation_domain=DOMAIN, translation_key="control_no_reply"
+            ) from err
+        if not ok:
+            raise HomeAssistantError(
+                translation_domain=DOMAIN, translation_key="control_rejected"
+            )
+
+    async def _async_send(
+        self, device_id: int, payload: str, key: tuple[str, str], timeout: float | None
+    ) -> None:
+        if self._mqtt is None:  # inzwischen beendet (z. B. neu geladen)
+            raise HomeAssistantError(
+                translation_domain=DOMAIN, translation_key="control_not_connected"
+            )
         future: asyncio.Future[bool] = self._hass.loop.create_future()
-        self._waiting[key] = future
+        self._waiting[key] = (payload, future)
         topic = f"{TOPIC_COMMAND}/{device_id}"
         # Nur die Kennung loggen, nie die ganze Nutzlast (Start enthaelt die PIN)
         _LOGGER.debug("Sende Befehl an %s: %s", self._label(device_id), key[1])
@@ -309,18 +345,9 @@ class GreenworksControl:
             await self._hass.async_add_executor_job(
                 self._mqtt.publish, topic, bytes.fromhex(payload), 1
             )
-            async with asyncio.timeout(timeout or CONFIRM_TIMEOUT):
-                ok = await future
-        except TimeoutError as err:
-            raise HomeAssistantError(
-                translation_domain=DOMAIN, translation_key="control_no_reply"
-            ) from err
+            await self._async_confirm(future, timeout)
         finally:
             self._waiting.pop(key, None)
-        if not ok:
-            raise HomeAssistantError(
-                translation_domain=DOMAIN, translation_key="control_rejected"
-            )
         # Wie die App: Stand neu abfragen, damit die Anzeige schnell nachzieht
         follow_up = (
             _CONTINUOUS_REQUEST
@@ -333,7 +360,8 @@ class GreenworksControl:
 
     async def async_stop(self) -> None:
         """Verbindung beenden."""
-        for future in [*self._waiting.values(), *self._queries.values()]:
+        waiting = [future for _, future in self._waiting.values()]
+        for future in [*waiting, *self._queries.values()]:
             if not future.done():
                 future.cancel()
         self._waiting.clear()
@@ -360,4 +388,4 @@ def _stop(client: Any) -> None:
     client.loop_stop()
 
 
-# Version 0.6.9
+# Version 0.6.10

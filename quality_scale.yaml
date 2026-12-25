@@ -3,9 +3,9 @@
 # https://contributors.home-assistant.io/core/quality-scale/
 #
 # Die Stufen gelten offiziell nur fuer Integrationen im Home-Assistant-Kern.
-# Diese Datei zeigt, wie Greenworks dazu steht. Stand: Version 0.6.9.
+# Diese Datei zeigt, wie Greenworks dazu steht. Stand: Version 0.6.10.
 # The tiers officially apply to core integrations only. This file shows where
-# Greenworks stands. As of version 0.6.9.
+# Greenworks stands. As of version 0.6.10.
 #
 # done = erfuellt / met, exempt = entfaellt / not applicable, todo = offen / open
 rules:

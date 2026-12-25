@@ -597,8 +597,12 @@
   },
   "issues": {
     "mower_offline": {
-      "title": "{name} is offline",
-      "description": "The mower {name} has been offline for more than {hours} hour(s). Check the mower (switched on? stuck? mobile signal?). The notice disappears by itself as soon as the mower is back online. In winter, switch on “Winter pause” to suppress this notice."
+      "title": "Mower is offline",
+      "description": "The mower has been offline for more than {hours} hour(s). Check the mower (switched on? stuck? mobile signal?). The notice disappears by itself as soon as the mower is back online. In winter, switch on “Winter pause” to suppress this notice."
+    },
+    "mower_offline_number": {
+      "title": "Mower {number} is offline",
+      "description": "Mower {number} has been offline for more than {hours} hour(s). Check the mower (switched on? stuck? mobile signal?). The notice disappears by itself as soon as the mower is back online. In winter, switch on “Winter pause” to suppress this notice."
     },
     "cloud_unreachable": {
       "title": "Greenworks cloud not reachable",

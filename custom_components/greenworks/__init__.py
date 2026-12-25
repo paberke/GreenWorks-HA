@@ -26,6 +26,7 @@ from .coordinator import (
     GreenworksConfigEntry,
     GreenworksCoordinator,
     control_enabled,
+    counter_store,
     enabled_groups,
 )
 
@@ -157,8 +158,13 @@ def _new_mower_watcher(
 async def async_remove_config_entry_device(
     hass: HomeAssistant, entry: GreenworksConfigEntry, device: dr.DeviceEntry
 ) -> bool:
-    """Geraet von Hand loeschen: nur Maeher, die nicht mehr im Konto sind."""
-    current = {str(device_id) for device_id in (entry.runtime_data.data or {})}
+    """Geraet von Hand loeschen: nur Maeher, die nicht mehr im Konto sind.
+
+    Laeuft die Einrichtung gerade nicht, ist das nicht bekannt. Dann darf man
+    loeschen; ein Maeher, der noch im Konto ist, kommt beim naechsten Laden wieder.
+    """
+    coordinator = getattr(entry, "runtime_data", None)
+    current = {str(device_id) for device_id in (coordinator.data if coordinator else None) or {}}
     return not any(
         domain == DOMAIN and identifier in current
         for domain, identifier in device.identifiers
@@ -179,10 +185,11 @@ async def async_unload_entry(hass: HomeAssistant, entry: GreenworksConfigEntry) 
 
 
 async def async_remove_entry(hass: HomeAssistant, entry: GreenworksConfigEntry) -> None:
-    """Integration entfernt: eigene Hinweise unter "Reparaturen" aufraeumen."""
+    """Integration entfernt: gespeicherte Zaehler und eigene Hinweise aufraeumen."""
+    await counter_store(hass, entry.entry_id).async_remove()
     for domain, issue_id in list(ir.async_get(hass).issues):
         if domain == DOMAIN:
             ir.async_delete_issue(hass, DOMAIN, issue_id)
 
 
-# Version 0.6.9
+# Version 0.6.10

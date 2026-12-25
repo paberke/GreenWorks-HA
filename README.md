@@ -11,7 +11,7 @@
 
 > [!WARNING]
 > - This integration was written by **Claude (AI assistant by Anthropic)** together with [Patrick (paberke)](https://github.com/paberke). It is a private hobby project, **not** an official Greenworks product.
-> - By default it only **reads** the mower. Start, pause and park are only available if you switch on [control](#control) under *Configure*. It never changes the schedule or settings.
+> - By default it only **reads** the mower. Start, pause and park are only available if you switch on [control](#control) under *Configure*. It changes the mowing schedule only when you use the action [Set schedule](#set-schedule). It never changes other settings.
 > - You will often be **logged out of the Greenworks app** if Home Assistant uses the same account ([details](#you-will-often-be-logged-out-of-the-greenworks-app)).
 > - **No warranty, no support.** Use at your own risk and make a backup first.
 
@@ -32,7 +32,7 @@ Other Greenworks/Cramer robotic mowers that use the Greenworks app will probably
 
 ## Installation
 
-**Requirement:** Home Assistant **2025.1 or newer**. Automatically tested with 2025.2, 2026.2, 2026.10, 2026.11 and 2026.12. Running live on 2026.12.0.
+**Requirement:** Home Assistant **2025.1 or newer**. Automatically tested on every change with 2025.2, 2026.2 and 2026.10; additionally tested by hand with 2026.12.3. Running live on 2026.12.3.
 
 Greenworks is in the official **HACS default store** (since 19 Nov 2026). You no longer need to add a link.
 
@@ -219,9 +219,11 @@ The switch only changes what Home Assistant shows – **nothing is changed on th
 
 The integration never gives away anything that leads back to you or your garden – not even when something goes wrong:
 
-- **Never** in logs (including the debug log), error messages, notices under Repairs or the diagnostics: e-mail, password, access tokens, PIN, serial number, SIM number, **position**, cloud user and device ID, IP address.
+- **Never** in logs (including the debug log), error messages, notices under Repairs or the diagnostics: e-mail, password, access tokens, PIN, serial number, SIM number, **position**, mower name, cloud user and device ID, IP address.
 - The entry is just called **Greenworks**, without your e-mail address (since 0.6.6; older entries are renamed automatically).
 - **Download diagnostics** (for an issue): since **0.6.7** the raw data is cleaned too – it used to contain position, serial number and codes encoded as hex numbers. Mowers are only listed as `mower_1`, `mower_2` … **Please do not post diagnostics files from older versions publicly.**
+- Since **0.6.10** the diagnostics file no longer contains the cloud device ID while an offline notice is active.
+- **Screenshots:** the device page in Home Assistant shows the serial number and the mower name. Please cover both before you post a picture.
 - Automated tests check this on every change, including the hex form.
 
 ## Notices under Repairs
@@ -309,4 +311,4 @@ What changed in each version: [Releases](https://github.com/paberke/GreenWorks-H
 
 ## Credits
 
-Started as a fork of [Boes24/GreenWorks-HA](https://github.com/Boes24/GreenWorks-HA). The code has since been completely rewritten; the Greenworks cloud address and login flow originally come from [Boes24/GreenWorks-Core](https://github.com/Boes24/GreenWorks-Core). Thanks to Boes24 for the starting point.
+Started as a fork of [Boes24/GreenWorks-HA](https://github.com/Boes24/GreenWorks-HA). The code has since been completely rewritten; the Greenworks cloud address and login flow originally come from [Boes24/GreenWorks-Core](https://github.com/Boes24/GreenWorks-Core). Thanks to Boes24 for the starting point. License text of GreenWorks-Core: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

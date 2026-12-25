@@ -11,7 +11,7 @@
 
 > [!WARNING]
 > - Diese Integration wurde von **Claude (KI-Assistent von Anthropic)** zusammen mit [Patrick (paberke)](https://github.com/paberke) geschrieben. Sie ist ein privates Hobbyprojekt und **kein** offizielles Produkt von Greenworks.
-> - Sie **liest** den Mäher standardmäßig **nur aus**. Starten, Pause und Parken gibt es nur, wenn du unter *Konfigurieren* die [Steuerung](#steuerung) einschaltest. Zeitplan und Einstellungen ändert sie nie.
+> - Sie **liest** den Mäher standardmäßig **nur aus**. Starten, Pause und Parken gibt es nur, wenn du unter *Konfigurieren* die [Steuerung](#steuerung) einschaltest. Den Mähplan ändert sie nur, wenn du die Aktion [Mähplan setzen](#maehplan-setzen) benutzt. Andere Einstellungen ändert sie nie.
 > - Du wirst in der **Greenworks-App öfter abgemeldet**, wenn Home Assistant dasselbe Konto nutzt ([Details](#abmelden-aus-der-app)).
 > - **Keine Gewähr, kein Support.** Nutzung auf eigene Verantwortung – lege vorher ein Backup an.
 
@@ -34,7 +34,7 @@ Andere Greenworks-/Cramer-Mähroboter, die mit der Greenworks-App laufen, funkti
 
 ## Installation
 
-**Voraussetzung:** Home Assistant **2025.1 oder neuer**. Automatisch getestet mit 2025.2, 2026.2, 2026.10, 2026.11 und 2026.12. Läuft live mit 2026.12.0.
+**Voraussetzung:** Home Assistant **2025.1 oder neuer**. Automatisch bei jeder Änderung getestet mit 2025.2, 2026.2 und 2026.10, zusätzlich von Hand mit 2026.12.3. Läuft live mit 2026.12.3.
 
 Greenworks ist im offiziellen **HACS-Store** (seit 19.11.2026). Du musst keinen Link mehr hinzufügen.
 
@@ -221,9 +221,11 @@ Der Schalter ändert nur die Anzeige in Home Assistant – **am Mäher wird nich
 
 Die Integration gibt nichts heraus, was auf dich oder deinen Garten zurückführt – auch nicht im Fehlerfall:
 
-- **Nie** in Protokollen (auch nicht im Debug-Protokoll), Fehlermeldungen, Hinweisen unter Reparaturen oder in der Diagnose: E-Mail, Passwort, Zugangsschlüssel, PIN, Seriennummer, SIM-Nummer, **Position**, Nutzer- und Gerätenummer der Cloud, IP-Adresse.
+- **Nie** in Protokollen (auch nicht im Debug-Protokoll), Fehlermeldungen, Hinweisen unter Reparaturen oder in der Diagnose: E-Mail, Passwort, Zugangsschlüssel, PIN, Seriennummer, SIM-Nummer, **Position**, Name des Mähers, Nutzer- und Gerätenummer der Cloud, IP-Adresse.
 - Die Einrichtung heißt nur **Greenworks**, ohne E-Mail-Adresse (seit 0.6.6; ältere Einrichtungen werden automatisch umbenannt).
 - **Diagnose herunterladen** (für ein Issue): Seit **0.6.7** sind auch die Rohdaten bereinigt, in denen Position, Seriennummer und Codes verschlüsselt als Hex-Zahlen standen. Mäher heißen dort nur `mower_1`, `mower_2` … Diagnose-Dateien **älterer Versionen bitte nicht öffentlich posten**.
+- Seit **0.6.10** steht auch bei aktivem Offline-Hinweis keine Gerätenummer der Cloud mehr in der Diagnose-Datei.
+- **Screenshots:** Die Geräteseite in Home Assistant zeigt Seriennummer und Name des Mähers. Bitte beides abdecken, bevor du ein Bild postest.
 - Automatische Tests prüfen das bei jeder Änderung, auch die Hex-Schreibweise.
 
 ## Hinweise unter Reparaturen
@@ -315,4 +317,4 @@ Was sich in welcher Version geändert hat: [Releases](https://github.com/paberke
 
 ## Danksagung
 
-Entstanden als Fork von [Boes24/GreenWorks-HA](https://github.com/Boes24/GreenWorks-HA). Der Code wurde inzwischen vollständig neu geschrieben; die Adresse der Greenworks-Cloud und der Anmeldeweg stammen ursprünglich aus [Boes24/GreenWorks-Core](https://github.com/Boes24/GreenWorks-Core). Danke an Boes24 für den Anstoß.
+Entstanden als Fork von [Boes24/GreenWorks-HA](https://github.com/Boes24/GreenWorks-HA). Der Code wurde inzwischen vollständig neu geschrieben; die Adresse der Greenworks-Cloud und der Anmeldeweg stammen ursprünglich aus [Boes24/GreenWorks-Core](https://github.com/Boes24/GreenWorks-Core). Danke an Boes24 für den Anstoß. Lizenztext von GreenWorks-Core: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

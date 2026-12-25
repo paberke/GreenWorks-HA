@@ -52,8 +52,18 @@ def enabled_groups(entry: ConfigEntry) -> set[str]:
     return groups
 
 
-def offline_issue_id(device_id: int) -> str:
-    return f"mower_offline_{device_id}"
+def offline_issue_id(number: int) -> str:
+    """Kennung des Offline-Hinweises mit laufender Nummer.
+
+    Nie die Geraetenummer der Cloud: Home Assistant schreibt die Kennung in die
+    Diagnose-Datei ("issues").
+    """
+    return f"mower_offline_{number}"
+
+
+def counter_store(hass: HomeAssistant, entry_id: str) -> Store[dict[str, Any]]:
+    """Speicher fuer Zaehler und Winterpause einer Einrichtung."""
+    return Store(hass, 1, f"{DOMAIN}.counters.{entry_id}")
 
 
 class GreenworksCoordinator(DataUpdateCoordinator[dict[int, GreenworksMower]]):
@@ -85,7 +95,7 @@ class GreenworksCoordinator(DataUpdateCoordinator[dict[int, GreenworksMower]]):
         # Dauerhaft gespeichert je Maeher:
         # {"<device_id>": {"stats": <Zeitpunkt der echten Statistik>, "seconds": <gezaehlt>,
         #                  "winter_pause": bool, "offline_since": <Zeitpunkt>}}
-        self._store: Store[dict[str, Any]] = Store(hass, 1, f"{DOMAIN}.counters.{entry.entry_id}")
+        self._store = counter_store(hass, entry.entry_id)
         self._counters: dict[str, dict[str, Any]] = {}
         self._last_success: datetime | None = None
         # Direkt vom Maeher gemeldeter Stand "Maehen ohne Unterbrechung":
@@ -212,8 +222,9 @@ class GreenworksCoordinator(DataUpdateCoordinator[dict[int, GreenworksMower]]):
         else:
             ir.async_delete_issue(self.hass, DOMAIN, ISSUE_CLOUD)
         # Maeher laenger offline (nicht in der Winterpause)
-        for dev_id, mower in (self.data or {}).items():
-            issue_id = offline_issue_id(dev_id)
+        mowers = self.data or {}
+        for number, mower in enumerate(mowers.values(), 1):
+            issue_id = offline_issue_id(number)
             if (
                 limit
                 and not mower.winter_pause
@@ -226,9 +237,12 @@ class GreenworksCoordinator(DataUpdateCoordinator[dict[int, GreenworksMower]]):
                     issue_id,
                     is_fixable=False,
                     severity=ir.IssueSeverity.WARNING,
-                    translation_key="mower_offline",
+                    # Weder Name noch Geraetenummer, nur bei mehreren eine laufende Nummer
+                    translation_key="mower_offline"
+                    if len(mowers) == 1
+                    else "mower_offline_number",
                     translation_placeholders={
-                        "name": mower.name,
+                        "number": str(number),
                         "hours": str(self._offline_hours),
                     },
                 )
@@ -273,4 +287,4 @@ class GreenworksCoordinator(DataUpdateCoordinator[dict[int, GreenworksMower]]):
         return mowers
 
 
-# Version 0.6.9
+# Version 0.6.10
