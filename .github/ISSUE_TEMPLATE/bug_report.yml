@@ -8,8 +8,8 @@ body:
         Thanks for reporting! Please fill in the fields below. English or German is fine.
         Danke für die Meldung! Bitte die Felder ausfüllen – Deutsch oder Englisch ist beides in Ordnung.
 
-        **Privacy:** issues are public. Never post your e-mail, password, PIN, serial number, SIM number or position. The device page shows the serial number – cover it in screenshots.
-        **Datenschutz:** Issues sind öffentlich. Bitte nie E-Mail, Passwort, PIN, Seriennummer, SIM-Nummer oder Position posten. Die Geräteseite zeigt die Seriennummer – in Screenshots bitte abdecken.
+        **Privacy:** issues are public. Please do **not** attach or paste diagnostics files, logs or screenshots. Never post your e-mail, password, PIN, serial number, SIM number, position or device name.
+        **Datenschutz:** Issues sind öffentlich. Bitte **keine** Diagnose-Dateien, Protokolle oder Screenshots anhängen oder einfügen. Nie E-Mail, Passwort, PIN, Seriennummer, SIM-Nummer, Position oder Gerätenamen posten.
   - type: input
     id: model
     attributes:
@@ -44,17 +44,14 @@ body:
     validations:
       required: true
   - type: textarea
-    id: logs
+    id: steps
     attributes:
-      label: Log / Protokoll
-      description: Lines from Settings → System → Logs that mention greenworks / Zeilen aus Einstellungen → System → Protokolle mit „greenworks“
-      render: text
-  - type: textarea
-    id: diagnostics
+      label: When does it happen? / Wann passiert es?
+      description: In your own words, e.g. after an update, after a command, always. / In eigenen Worten, z. B. nach einem Update, nach einem Befehl, immer.
+  - type: checkboxes
+    id: privacy
     attributes:
-      label: Diagnostics / Diagnosedaten
-      description: |
-        Settings → Devices & services → Greenworks → ⋮ → Download diagnostics, then drag the file here.
-        Password, e-mail, serial number, position, PIN, codes, SIM number and device ID are removed automatically (version 0.6.10 or newer). Please update first.
-        Einstellungen → Geräte & Dienste → Greenworks → ⋮ → Diagnose herunterladen, dann die Datei hierher ziehen.
-        Passwort, E-Mail, Seriennummer, Position, PIN, Codes, SIM-Nummer und Geräte-ID werden automatisch entfernt (ab Version 0.6.10). Bitte vorher aktualisieren.
+      label: Privacy / Datenschutz
+      options:
+        - label: I have not attached or pasted diagnostics, logs, screenshots or personal data. / Ich habe keine Diagnose, kein Protokoll, keinen Screenshot und keine persönlichen Daten angehängt oder eingefügt.
+          required: true

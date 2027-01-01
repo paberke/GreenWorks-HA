@@ -113,11 +113,11 @@ Build me a dashboard card for the mower with status text, battery, next start, p
 ## Check an automation
 
 ```text
-My automation for the mower does not trigger. Here is the YAML: [paste YAML].
+My automation for the mower does not trigger. Here is a shortened example with made-up names and values: [paste example YAML].
 Check entity IDs, states and conditions against the context block and tell me what is wrong.
 ```
 
 ## Privacy
 
 - Do **not** give an AI your serial number, SIM number (ICCID), position or e-mail address.
-- The integration's diagnostics redact most of it; still check them before pasting.
+- Do not paste diagnostics files, logs or screenshots either. Describe the state in your own words.

@@ -1,0 +1,24 @@
+name: Datenschutz
+
+# Laeuft bei jeder Aenderung, auch wenn nur Texte (*.md) geaendert wurden.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  privacy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Dateien auf persoenliche Daten pruefen
+        # Zeigt nur Datei, Zeile und Art des Fundes, nie den Wert
+        run: python tools/privacy_check.py

@@ -120,11 +120,11 @@ Baue mir eine Dashboard-Karte für den Mäher mit Statustext, Batterie, nächste
 ## Automation prüfen
 
 ```text
-Meine Automation für den Mäher löst nicht aus. Hier ist das YAML: [YAML einfügen].
+Meine Automation für den Mäher löst nicht aus. Hier ist ein gekürztes Beispiel mit erfundenen Namen und Werten: [Beispiel-YAML einfügen].
 Prüfe Entity-IDs, Zustände und Bedingungen anhand des Kontext-Blocks und sag mir, was falsch ist.
 ```
 
 ## Datenschutz
 
 - Gib einer KI **keine** Seriennummer, SIM-Nummer (ICCID), Position oder E-Mail-Adresse.
-- Die Diagnosedaten der Integration schwärzen das meiste, prüfe sie trotzdem vor dem Einfügen.
+- Füge auch keine Diagnose-Datei, kein Protokoll und keine Screenshots ein. Beschreibe den Zustand in eigenen Worten.

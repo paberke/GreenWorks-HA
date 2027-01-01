@@ -92,9 +92,6 @@ async def test_entities(hass, aioclient_mock):
     assert entry.state is ConfigEntryState.LOADED
 
     states = {s.entity_id: s for s in hass.states.async_all()}
-    for eid, s in sorted(states.items()):
-        print(f"{eid:45} {s.state:28} {dict(s.attributes).get('friendly_name')}")
-
     assert states["lawn_mower.testmaeher"].state == "docked"
     assert states["sensor.testmaeher_battery"].state == "99"
     assert states["sensor.testmaeher_status"].state == "parked_by_schedule"
@@ -132,6 +129,5 @@ async def test_error_meaning(hass, aioclient_mock):
     assert await hass.config_entries.async_setup(entry.entry_id)
     await hass.async_block_till_done()
     st = hass.states.get("sensor.testmaeher_last_error_code")
-    print("ATTR:", dict(st.attributes))
     assert st.state == "13"
     assert st.attributes["meaning"] == "e13"

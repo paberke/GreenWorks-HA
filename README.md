@@ -198,7 +198,7 @@ data:
 
 If **PIN protection** is on at the mower, the app asks for the PIN when starting. Home Assistant cannot ask. So you enter the PIN once under **Configure** (4 digits). Without a PIN the integration sends the start command as before.
 
-- The PIN stays in Home Assistant. It is hidden in logs and diagnostics ([Privacy](#privacy)).
+- The PIN is stored in Home Assistant. When starting, it is sent encrypted to the Greenworks cloud and from there to the mower, just like in the app. It is hidden in logs and diagnostics ([Privacy](#privacy)).
 - **Test phase:** confirmed on a Cramer RM1000 with PIN protection (start after pause and after *parked by user*).
 
 ## Winter pause
@@ -217,14 +217,15 @@ The switch only changes what Home Assistant shows – **nothing is changed on th
 
 ## Privacy
 
-The integration never gives away anything that leads back to you or your garden – not even when something goes wrong:
+The integration is built so that it does not output anything that leads back to you or your garden – not even when something goes wrong. This is not a guarantee: the cloud may deliver new fields we do not know yet.
 
-- **Never** in logs (including the debug log), error messages, notices under Repairs or the diagnostics: e-mail, password, access tokens, PIN, serial number, SIM number, **position**, mower name, cloud user and device ID, IP address.
+- **Hidden** in logs (including the debug log), error messages, notices under Repairs or the diagnostics: e-mail, password, access tokens, PIN, serial number, SIM number, **position**, mower name, cloud user and device ID, IP address.
 - The entry is just called **Greenworks**, without your e-mail address (since 0.6.6; older entries are renamed automatically).
-- **Download diagnostics** (for an issue): since **0.6.7** the raw data is cleaned too – it used to contain position, serial number and codes encoded as hex numbers. Mowers are only listed as `mower_1`, `mower_2` … **Please do not post diagnostics files from older versions publicly.**
+- **Diagnostics file:** since **0.6.7** the raw data is cleaned too – it used to contain position, serial number and codes as hex numbers. Mowers are only listed as `mower_1`, `mower_2` … The file is still meant for you only.
 - Since **0.6.10** the diagnostics file no longer contains the cloud device ID while an offline notice is active.
-- **Screenshots:** the device page in Home Assistant shows the serial number and the mower name. Please cover both before you post a picture.
-- Automated tests check this on every change, including the hex form.
+- **Please attach nothing publicly:** no diagnostics file, no log and no screenshots, not even redacted ones. They can contain the serial number, name, location or details about your Home Assistant. Describe the problem in your own words. If something is missing, we ask for single, impersonal details.
+- **What goes where:** e-mail and password go to the Greenworks cloud for signing in, commands and the PIN only with [control](#control) switched on. The integration sends nothing anywhere else.
+- Automated tests check the known values, including their hex form. They are a help, not a proof.
 
 ## Notices under Repairs
 
@@ -256,7 +257,7 @@ Both notices disappear by themselves as soon as everything works again. If the p
 | Start is rejected | PIN protection on the mower? Then enter the [PIN](#pin) under Configure. |
 | Schedule shifted by one hour | Set the [clock after the time change](#clock-after-daylight-saving-time-changes). |
 | Mower sold, device still listed | Settings → Devices & services → Greenworks → open the device → **⋮** → **Delete**. Only works for mowers no longer in the account. |
-| Something else | Open an [issue](https://github.com/paberke/GreenWorks-HA/issues/new/choose) with the [diagnostics](#privacy). The debug log helps (Greenworks → **⋮** → *Enable debug logging*); turn it off again afterwards. |
+| Something else | Open an [issue](https://github.com/paberke/GreenWorks-HA/issues/new/choose) and describe the problem in your own words, **without** diagnostics, log or screenshot ([why](#privacy)). |
 
 ## Limitations
 

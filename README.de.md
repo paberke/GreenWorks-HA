@@ -200,7 +200,7 @@ data:
 
 Ist am Mäher der **PIN-Schutz** an, fragt die App beim Starten nach der PIN. Home Assistant kann nicht nachfragen. Darum trägst du die PIN einmal unter **Konfigurieren** ein (4 Ziffern). Ohne PIN schickt die Integration den Start wie bisher.
 
-- Die PIN bleibt in Home Assistant. In Protokollen und Diagnose ist sie ausgeblendet ([Datenschutz](#datenschutz)).
+- Die PIN wird in Home Assistant gespeichert. Beim Starten geht sie, wie in der App, verschlüsselt an die Greenworks-Cloud und von dort zum Mäher. In Protokollen und Diagnose ist sie ausgeblendet ([Datenschutz](#datenschutz)).
 - **Testphase:** am Cramer RM1000 mit PIN-Schutz bestätigt (Starten nach Pause und nach *Vom Benutzer geparkt*).
 
 ## Winterpause
@@ -219,14 +219,15 @@ Der Schalter ändert nur die Anzeige in Home Assistant – **am Mäher wird nich
 
 ## Datenschutz
 
-Die Integration gibt nichts heraus, was auf dich oder deinen Garten zurückführt – auch nicht im Fehlerfall:
+Die Integration ist so gebaut, dass sie nichts ausgibt, was auf dich oder deinen Garten zurückführt – auch nicht im Fehlerfall. Eine Garantie ist das nicht: Die Cloud kann neue Felder liefern, die wir noch nicht kennen.
 
-- **Nie** in Protokollen (auch nicht im Debug-Protokoll), Fehlermeldungen, Hinweisen unter Reparaturen oder in der Diagnose: E-Mail, Passwort, Zugangsschlüssel, PIN, Seriennummer, SIM-Nummer, **Position**, Name des Mähers, Nutzer- und Gerätenummer der Cloud, IP-Adresse.
+- **Ausgeblendet** in Protokollen (auch im Debug-Protokoll), Fehlermeldungen, Hinweisen unter Reparaturen oder in der Diagnose: E-Mail, Passwort, Zugangsschlüssel, PIN, Seriennummer, SIM-Nummer, **Position**, Name des Mähers, Nutzer- und Gerätenummer der Cloud, IP-Adresse.
 - Die Einrichtung heißt nur **Greenworks**, ohne E-Mail-Adresse (seit 0.6.6; ältere Einrichtungen werden automatisch umbenannt).
-- **Diagnose herunterladen** (für ein Issue): Seit **0.6.7** sind auch die Rohdaten bereinigt, in denen Position, Seriennummer und Codes verschlüsselt als Hex-Zahlen standen. Mäher heißen dort nur `mower_1`, `mower_2` … Diagnose-Dateien **älterer Versionen bitte nicht öffentlich posten**.
+- **Diagnose-Datei:** Seit **0.6.7** sind auch die Rohdaten bereinigt, in denen Position, Seriennummer und Codes als Hex-Zahlen standen. Mäher heißen dort nur `mower_1`, `mower_2` … Die Datei ist trotzdem nur für dich gedacht.
 - Seit **0.6.10** steht auch bei aktivem Offline-Hinweis keine Gerätenummer der Cloud mehr in der Diagnose-Datei.
-- **Screenshots:** Die Geräteseite in Home Assistant zeigt Seriennummer und Name des Mähers. Bitte beides abdecken, bevor du ein Bild postest.
-- Automatische Tests prüfen das bei jeder Änderung, auch die Hex-Schreibweise.
+- **Bitte nichts öffentlich anhängen:** keine Diagnose-Datei, kein Protokoll und keine Screenshots, auch nicht geschwärzt. Darin können Seriennummer, Name, Ort oder Angaben zu deinem Home Assistant stehen. Beschreibe das Problem in eigenen Worten. Fehlt etwas, fragen wir gezielt nach einzelnen, unpersönlichen Angaben.
+- **Was wohin geht:** E-Mail und Passwort gehen zum Anmelden an die Greenworks-Cloud, Befehle und die PIN nur bei eingeschalteter [Steuerung](#steuerung). An andere Stellen schickt die Integration nichts.
+- Automatische Tests prüfen die bekannten Angaben, auch in Hex-Schreibweise. Sie sind eine Hilfe, kein Beweis.
 
 ## Hinweise unter Reparaturen
 
@@ -258,7 +259,7 @@ Beide Hinweise verschwinden von selbst, sobald wieder alles läuft. Wird das Pas
 | Starten wird abgelehnt | PIN-Schutz am Mäher an? Dann [PIN](#pin) unter Konfigurieren eintragen. |
 | Mähplan eine Stunde verschoben | [Uhrzeit nach der Zeitumstellung](#uhrzeit-nach-der-zeitumstellung) stellen. |
 | Mäher verkauft, Gerät steht noch da | Einstellungen → Geräte & Dienste → Greenworks → Gerät öffnen → **⋮** → **Löschen**. Geht nur bei Mähern, die nicht mehr im Konto sind. |
-| Etwas anderes | [Issue](https://github.com/paberke/GreenWorks-HA/issues/new/choose) mit der [Diagnose](#datenschutz) anlegen. Zur Suche hilft das Debug-Protokoll (Greenworks → **⋮** → *Debug-Protokollierung aktivieren*); danach wieder ausschalten. |
+| Etwas anderes | [Issue](https://github.com/paberke/GreenWorks-HA/issues/new/choose) anlegen und das Problem in eigenen Worten beschreiben, **ohne** Diagnose, Protokoll oder Screenshot ([warum](#datenschutz)). |
 
 <a id="einschrankungen"></a>
 

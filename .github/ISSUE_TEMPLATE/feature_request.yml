@@ -5,8 +5,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for your idea! Please never post your e-mail, PIN, serial number or position – issues are public.
-        Danke für deine Idee! Bitte nie E-Mail, PIN, Seriennummer oder Position posten – Issues sind öffentlich.
+        Thanks for your idea! Issues are public: please no screenshots, logs or diagnostics, and never your e-mail, PIN, serial number or position.
+        Danke für deine Idee! Issues sind öffentlich: bitte keine Screenshots, Protokolle oder Diagnosen und nie E-Mail, PIN, Seriennummer oder Position.
   - type: input
     id: model
     attributes:
@@ -25,4 +25,4 @@ body:
     id: app
     attributes:
       label: Is it shown in the Greenworks app? / Zeigt die Greenworks-App das an?
-      description: If yes, where (page/screen)? A screenshot helps. / Wenn ja, wo (Seite)? Ein Screenshot hilft.
+      description: If yes, on which page? Please describe it in words, no screenshot. / Wenn ja, auf welcher Seite? Bitte mit Worten beschreiben, kein Screenshot.
