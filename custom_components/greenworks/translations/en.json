@@ -558,7 +558,7 @@
           "outage_grace": "If the cloud briefly doesn't answer, the entities keep showing the last values for this long. Only then do they become “Unavailable”. Default: 5 minutes.",
           "blade_limit": "After this many hours of blade time, “Blade change due” turns on. 0 = no reminder. Default: 150 hours.",
           "offline_hours": "If the mower is offline for this long, a notice appears under Settings → Repairs. It disappears by itself once the mower is back online. 0 = no notice. Default: 1 hour.",
-          "pin": "Only needed if PIN protection is on at the mower and starting is rejected. 4 digits, like in the app. Leave empty otherwise. The PIN stays in Home Assistant and is hidden in diagnostics."
+          "pin": "Only needed if PIN protection is on at the mower and starting is rejected. 4 digits, like in the app. Leave empty otherwise. The PIN is stored in Home Assistant, sent encrypted to the Greenworks cloud when starting and hidden in diagnostics."
         }
       }
     },

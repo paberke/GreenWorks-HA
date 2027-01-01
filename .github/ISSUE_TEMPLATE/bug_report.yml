@@ -33,7 +33,7 @@ body:
     attributes:
       label: Versions / Versionen
       description: Integration version and Home Assistant version / Version der Integration und von Home Assistant
-      placeholder: "e.g. 0.6.10, Home Assistant 2026.12.3"
+      placeholder: "e.g. 0.6.11, Home Assistant 2026.12.3"
     validations:
       required: true
   - type: textarea

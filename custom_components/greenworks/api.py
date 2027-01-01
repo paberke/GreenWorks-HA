@@ -716,4 +716,4 @@ class GreenworksClient:
         return result
 
 
-# Version 0.6.10
+# Version 0.6.11

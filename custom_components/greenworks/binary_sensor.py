@@ -212,4 +212,4 @@ class GreenworksBinarySensor(GreenworksEntity, BinarySensorEntity):
         return {"reason": problem_reason(mower, self.hass.config.language)}
 
 
-# Version 0.6.10
+# Version 0.6.11
